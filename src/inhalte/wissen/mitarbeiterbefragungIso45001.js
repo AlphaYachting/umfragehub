@@ -397,7 +397,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie das Team-Interview abläuft, steht auf der Seite [Team-Interview mit andi fragt.](/team). Wenn du auch nach ISO 9001 zertifiziert bist, lies den Beitrag [Mitarbeiterbefragung für ISO 9001](/wissen/mitarbeiterbefragung-iso-9001)."
+          "text": "Wie das Team-Interview abläuft, steht auf der Seite [Mitarbeiterbefragung mit andi fragt.](/team). Wenn du auch nach ISO 9001 zertifiziert bist, lies den Beitrag [Mitarbeiterbefragung für ISO 9001](/wissen/mitarbeiterbefragung-iso-9001)."
         },
         {
           "typ": "karten",
