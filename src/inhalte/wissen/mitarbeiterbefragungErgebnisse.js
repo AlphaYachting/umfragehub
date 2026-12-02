@@ -368,7 +368,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Mehr dazu auf den Seiten zum [anonymen Team-Interview](/team) und zur [Positionierung aus dem Unternehmen heraus](/positionierung)."
+          "text": "Mehr dazu auf den Seiten zur [Mitarbeiterbefragung als Team-Interview](/team) und zur [Positionierung aus dem Unternehmen heraus](/positionierung)."
         }
       ]
     },
