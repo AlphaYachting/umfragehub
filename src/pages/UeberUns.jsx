@@ -32,7 +32,7 @@ const SPRUNG = [
 ];
 
 const STECKBRIEF = [
-  { titel: "Anbieter", wert: "Rittler & Co GmbH, Werbeagentur" },
+  { titel: "Anbieter", wert: "Rittler & Co GmbH" },
   { titel: "Sitz", wert: "Peter-Rosegger-Straße 27, 8053 Graz" },
   { titel: "Erfahrung", wert: "über 20 Jahre, über 500 Markenprojekte" },
   { titel: "Für", wert: "Unternehmen im deutschsprachigen Raum" },
@@ -43,7 +43,7 @@ const STECKBRIEF = [
 const KURZ = [
   {
     frage: "Wer steckt dahinter?",
-    antwort: "Eine Werbeagentur aus Graz mit über 20 Jahren Erfahrung. Kein anonymes Tool, sondern drei Menschen mit Namen, Gesicht und Telefonnummer.",
+    antwort: "Rittler & Co aus Graz, über 20 Jahre Erfahrung mit Marke und Positionierung. Kein anonymes Tool, sondern drei Menschen mit Namen, Gesicht und Telefonnummer.",
     mehr: "Das Team kennenlernen",
     ziel: "#team",
   },
@@ -292,16 +292,16 @@ export default function UeberUns() {
         <div className="max-w-[720px]">
           <Etikett>Wer dahinter steht</Etikett>
           <h2 className="mt-3" style={H2_STIL}>
-            Eine Werbeagentur, <span style={{ color: F.akzent }}>die zuerst zuhört.</span>
+            Ein Prüfstein, <span style={{ color: F.akzent }}>der zuerst zuhört.</span>
           </h2>
 
           <h3 className={H3}>Rittler &amp; Co aus Graz</h3>
           <p className="mt-3" style={ABSATZ}>
-            Hinter andi fragt. steht die Rittler &amp; Co GmbH, eine Werbeagentur in der Peter-Rosegger-Straße 27 in
+            Hinter andi fragt. steht die Rittler &amp; Co GmbH in der Peter-Rosegger-Straße 27 in
             Graz. Seit über 20 Jahren begleiten wir Unternehmen bei Marke, Positionierung und Auftritt.
           </p>
 
-          <h3 className={H3}>Warum eine Werbeagentur Interviews führt</h3>
+          <h3 className={H3}>Warum wir Interviews führen</h3>
           <p className="mt-3" style={ABSATZ}>
             In über 500 Markenprojekten haben wir immer wieder dasselbe erlebt: Die besten Antworten stecken schon im
             Unternehmen. Im Kopf der Geschäftsführung, im Alltag des Teams, im Gespräch des Vertriebs und in der Sicht
@@ -309,9 +309,9 @@ export default function UeberUns() {
           </p>
           <p className="mt-3" style={ABSATZ}>
             Ein Marktforschungsinstitut beantwortet die Fragen, die man ihm stellt. Wir setzen einen Schritt früher an
-            und klären mit dir, welche Fragen dein Unternehmen weiterbringen. Und weil wir seit Jahren Marken bauen,
-            setzen wir auf Wunsch gleich um, was aus den Antworten folgt: die Botschaft, die Stellenanzeige, das
-            Verkaufsargument.
+            und klären mit dir, welche Fragen dein Unternehmen weiterbringen. Danach zeigen wir dir, was aus den
+            Antworten folgt: die Botschaft, die Stellenanzeige, das Verkaufsargument. Umsetzen kannst du es mit deinem
+            Team oder deiner Agentur. Wir bleiben Prüfstein und verdienen nichts an der Umsetzung.
           </p>
 
           <h3 className={H3}>Menschen lesen, keine Software</h3>

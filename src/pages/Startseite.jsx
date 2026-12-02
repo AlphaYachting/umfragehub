@@ -176,10 +176,46 @@ const EINSTIEGSFRAGEN = [
 // Vertrauen gleich unter dem Einstieg statt versteckt im Ablauf.
 const FAKTEN = [
   { zahl: "über 500", text: "Markenprojekte als Grundlage der Methode" },
-  { zahl: "über 20 Jahre", text: "Rittler & Co, Werbeagentur in Graz" },
+  { zahl: "über 20 Jahre", text: "Erfahrung mit Marke und Positionierung, Rittler & Co, Graz" },
   { zahl: "rund 2 Std.", text: "dein eigener Aufwand" },
   { zahl: "100 % anonym", text: "für alle, die wir interviewen" },
 ];
+
+// Strukturierte Daten zur Leistung (02.12.2026): sagt Suchmaschinen und KI-Suche in einem Satz,
+// was andi fragt. ist und wer dahinter steht. Derselbe Definitionssatz wie in der FAQ und in llms.txt.
+const LEISTUNG_LD = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://andifragt.at/#leistung",
+  name: "andi fragt.",
+  alternateName: "andi fragt",
+  serviceType: "Unabhängige Prüfung von Marketing und Positionierung",
+  description:
+    "andi fragt. ist der unabhängige Prüfstein für Marketing und Positionierung. Interviews mit Führung, Team, Vertrieb und Kunden zeigen die Lücken, durch die Marketing Geld verliert. Das Ergebnis setzt das Unternehmen mit dem eigenen Team oder der eigenen Agentur um. andi fragt. setzt nicht um.",
+  url: "https://andifragt.at/",
+  areaServed: ["AT", "DE", "CH"],
+  availableLanguage: ["de", "en", "it", "hr"],
+  provider: {
+    "@type": "Organization",
+    name: "Rittler & Co GmbH",
+    url: "https://www.werbe-agentur-graz.at",
+    telephone: "+43 316 570 117",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Peter-Rosegger-Straße 27",
+      postalCode: "8053",
+      addressLocality: "Graz",
+      addressCountry: "AT",
+    },
+  },
+  offers: {
+    "@type": "Offer",
+    url: "https://andifragt.at/preise",
+    priceCurrency: "EUR",
+    price: "2900",
+    description: "Fixpreis je Modul ab 2.900 Euro netto, Erstgespräch kostenlos",
+  },
+};
 
 const SCHRITTE = [
   {
@@ -433,7 +469,7 @@ export default function Startseite() {
 
   useEffect(() => {
     const vorher = document.title;
-    document.title = "Die richtigen Fragen für dein Unternehmen | andi fragt.";
+    document.title = "andi fragt. | Unabhängiger Prüfstein für Marketing und Positionierung";
     return () => {
       document.title = vorher;
     };
@@ -467,6 +503,7 @@ export default function Startseite() {
       />
 
       <main id="top">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LEISTUNG_LD) }} />
         {/* Einstieg */}
         <section className="max-w-6xl mx-auto px-6 pt-14 pb-16">
           <Etikett>Die ANDI-Methode von Rittler &amp; Co</Etikett>
@@ -553,6 +590,29 @@ export default function Startseite() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        {/* Prüfstein (02.12.2026): die Frage, die Wunschkunden gerade stellen, mit Link zur eigenen Seite */}
+        <section id="pruefstein" className="py-24 scroll-mt-4">
+          <div className="max-w-6xl mx-auto px-6">
+            <div className="max-w-[760px]">
+              <Etikett>Prüfstein</Etikett>
+              <h2 className={`mt-3 ${H2}`}>
+                Wer prüft, ob dein Marketing <span style={{ color: F.akzent }}>wirkt?</span>
+              </h2>
+              <p className="mt-5 text-lg leading-[1.65]" style={{ color: F.daempft }}>
+                <strong className="font-semibold" style={{ color: F.text }}>andi fragt.</strong> ist der unabhängige
+                Prüfstein für Marketing und Positionierung. Wir zeigen dir die Lücken, durch die dein Marketing Geld
+                verliert, und setzen selbst nicht um. Mit dem Ergebnis arbeitet dein Team oder deine Agentur weiter.
+              </p>
+              <p className="mt-6 text-[15px]">
+                <Link to="/marketing-pruefen" className="group inline-flex items-center gap-1.5 min-h-[44px] font-semibold hover:underline" style={{ color: F.text }}>
+                  So prüfen wir dein Marketing
+                  <ArrowRight size={16} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />
+                </Link>
+              </p>
+            </div>
           </div>
         </section>
 

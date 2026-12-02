@@ -383,7 +383,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie das Team-Interview abläuft, steht auf der Seite [Team-Interview mit andi fragt.](/team). Was mit den Antworten sonst noch möglich ist, zeigt der Beitrag [Mitarbeiterbefragung: Was tun mit den Ergebnissen?](/wissen/mitarbeiterbefragung-ergebnisse)."
+          "text": "Wie das Team-Interview abläuft, steht auf der Seite [Mitarbeiterbefragung mit andi fragt.](/team). Was mit den Antworten sonst noch möglich ist, zeigt der Beitrag [Mitarbeiterbefragung: Was tun mit den Ergebnissen?](/wissen/mitarbeiterbefragung-ergebnisse)."
         },
         {
           "typ": "karten",

@@ -21,8 +21,15 @@ export const FAQ = {
       {
         g: "auftrag",
         q: "Was ist andi fragt.?",
-        kopf: "andi fragt. holt das Wissen ans Licht, das in deinem Unternehmen längst da ist, aber selten bei der Geschäftsführung ankommt.",
-        text: "Warum Kunden wirklich kaufen, warum gute Leute bleiben oder gehen, woran Abschlüsse hängen. Rittler & Co, Werbeagentur in Graz, findet zuerst heraus, welche Fragen dafür die richtigen sind, und stellt sie dann in anonymen Interviews an Führung, Team, Vertrieb und Kunden. Am Ende steht eine Grundlage für Entscheidungen, keine Datensammlung.",
+        // Definitionssatz (02.12.2026): Prüfstein statt Werbeagentur, keine Umsetzung. Derselbe Satz steht in llms.txt.
+        kopf: "andi fragt. ist der unabhängige Prüfstein für Marketing und Positionierung.",
+        text: "Wir zeigen dir die Lücken, durch die dein Marketing Geld verliert. Dafür klären wir zuerst, welche Fragen für dein Unternehmen die richtigen sind, und stellen sie dann in vertraulichen Interviews an Führung, Team, Vertrieb und Kunden. Aus den Antworten werden Entscheidungen für die Führung und Botschaften fürs Marketing. Umsetzen kannst du sie mit deinem Team oder deiner Agentur, wir setzen nicht um. andi fragt. ist eine Methode von Rittler & Co aus Graz. Wissen statt Bauchgefühl.",
+      },
+      {
+        g: "auftrag",
+        q: "Wer prüft, ob unser Marketing wirkt?",
+        kopf: "Am besten jemand, der an der Umsetzung nichts verdient.",
+        text: "Das Werbekonto zeigt Klicks, aber nicht, ob deine Botschaft bei Kunden ankommt. andi fragt. fragt die, die es wissen: deine Kunden, dein Team und deinen Vertrieb. Du bekommst die Lücken mit Belegen und ein Ergebnis, das du mit deiner eigenen Agentur abprüfen kannst. Wie das abläuft, steht auf der Seite Marketing prüfen.",
       },
       {
         g: "auftrag",
@@ -82,7 +89,7 @@ export const FAQ = {
         g: "eingeladen",
         q: "Ich habe eine Einladung bekommen. Ist das seriös?",
         kopf: "Ja.",
-        text: "Ein Unternehmen, für das du arbeitest oder dessen Kunde du bist, hat Rittler & Co, Werbeagentur in Graz, beauftragt, deine ehrliche Einschätzung einzuholen. Die Teilnahme ist freiwillig und kostenlos, dauert 15 bis 30 Minuten und geht am Handy oder am Computer, unterbrechen inklusive. Öffne den Link aus deiner Einladung oder gib deinen Code gleich hier unten ein. Funktioniert er nicht, ruf uns an.",
+        text: "Ein Unternehmen, für das du arbeitest oder dessen Kunde du bist, hat andi fragt. von Rittler & Co aus Graz beauftragt, deine ehrliche Einschätzung einzuholen. Die Teilnahme ist freiwillig und kostenlos, dauert 15 bis 30 Minuten und geht am Handy oder am Computer, unterbrechen inklusive. Öffne den Link aus deiner Einladung oder gib deinen Code gleich hier unten ein. Funktioniert er nicht, ruf uns an.",
       },
     ],
   },
@@ -122,8 +129,8 @@ export const FAQ = {
       },
       {
         q: "Setzt ihr die Positionierung auch um?",
-        kopf: "Ja.",
-        text: "Hinter andi fragt. steht Rittler & Co, Werbeagentur in Graz. Das Interview ist der Kern des ANDI-Markenprüfstands, und auf Wunsch setzen wir die Positionierung gleich um, von der Kernbotschaft bis zur Website. Weil Analyse und Umsetzung aus einer Hand kommen, geht zwischen Erkenntnis und Auftritt nichts verloren. Du kannst die Ergebnisse aber genauso mit deinem eigenen Team umsetzen.",
+        kopf: "Nein, und das ist Absicht.",
+        text: "andi fragt. ist Prüfstein, nicht Umsetzer. Du bekommst deine Positionierung auf einer Seite und Empfehlungen für die nächsten 90 Tage, mit denen dein Team oder deine Agentur sofort arbeiten kann. Weil wir an der Umsetzung nichts verdienen, sagen wir dir auch, was du dir sparen kannst. Die Ergebnisse kannst du mit deiner eigenen Agentur abprüfen.",
       },
     ],
   },
@@ -265,12 +272,12 @@ export const FAQ = {
     etikett: "Fragen zu Rittler & Co und der ANDI-Methode",
     titelA: "Wer fragt,",
     titelB: "und warum so.",
-    lead: "Wer hinter andi fragt. steht, wie die Methode arbeitet und warum eine Werbeagentur die richtigen Fragen stellt.",
+    lead: "Wer hinter andi fragt. steht, wie die Methode arbeitet und warum wir zuerst die richtigen Fragen stellen.",
     verweis: true,
     fragen: [
       {
         q: "Wer steht hinter andi fragt.?",
-        kopf: "Die Rittler & Co GmbH, Werbeagentur in der Peter-Rosegger-Straße 27, 8053 Graz.",
+        kopf: "Die Rittler & Co GmbH, Peter-Rosegger-Straße 27, 8053 Graz.",
         text: "In über 20 Jahren und mehr als 500 Markenprojekten haben wir immer wieder erlebt, dass die besten Antworten schon im Unternehmen stecken und nur niemand die richtigen Fragen stellt. andi fragt. macht aus dieser Erfahrung ein Verfahren.",
       },
       {
@@ -284,14 +291,60 @@ export const FAQ = {
         text: "Technik hilft beim Sammeln und Ordnen, gelesen und eingeordnet wird jede Antwort von unseren Strategen. Eine Software zählt, wie oft etwas gesagt wird. Wir erkennen den einen Satz, der deine Positionierung trägt, auch wenn er nur dreimal vorkommt.",
       },
       {
-        q: "Warum eine Werbeagentur und kein Marktforschungsinstitut?",
+        q: "Warum andi fragt. und kein Marktforschungsinstitut?",
         kopf: "Ein Marktforschungsinstitut beantwortet die Fragen, die man ihm stellt.",
-        text: "Wir setzen einen Schritt früher an und klären mit dir, welche Fragen dein Unternehmen weiterbringen. Danach liefern wir, was aus den Antworten folgt: die Botschaft, die Stellenanzeige, das Verkaufsargument. Weil Rittler & Co seit Jahren Marken baut, setzen wir das auf Wunsch gleich um.",
+        text: "Wir setzen einen Schritt früher an und klären mit dir, welche Fragen dein Unternehmen weiterbringen. Danach liefern wir, was aus den Antworten folgt: die Botschaft, die Stellenanzeige, das Verkaufsargument. Umsetzen kannst du es mit deinem Team oder deiner Agentur. Wir bleiben Prüfstein und verdienen nichts an der Umsetzung.",
       },
       {
         q: "Arbeitet ihr nur in Graz und der Steiermark?",
         kopf: "Nein.",
         text: "Unser Sitz ist Graz, die Interviews laufen online. Wir arbeiten mit Unternehmen im ganzen deutschsprachigen Raum, und die Interviews gibt es auf Deutsch, Englisch, Italienisch und Kroatisch. Zielgespräch und Präsentation führen wir persönlich.",
+      },
+    ],
+  },
+
+  // Seite /marketing-pruefen (02.12.2026): die Frage, die Wunschkunden gerade stellen.
+  marketingPruefen: {
+    etikett: "Fragen zur Prüfung",
+    titelA: "Bevor du dein Marketing",
+    titelB: "prüfen lässt.",
+    lead: "Was Geschäftsführung und Marketingverantwortliche wissen wollen, bevor sie jemanden von außen auf ihr Marketing schauen lassen.",
+    verweis: true,
+    fragen: [
+      {
+        q: "Wer prüft, ob unser Marketing wirkt?",
+        kopf: "Am besten jemand, der an der Umsetzung nichts verdient.",
+        text: "andi fragt. ist der unabhängige Prüfstein für Marketing und Positionierung. Wir fragen Kunden, Team und Vertrieb, zeigen dir die Lücken, durch die dein Marketing Geld verliert, und übergeben dir ein Ergebnis, das du mit deinem Team oder deiner Agentur umsetzt. Wir setzen nicht um.",
+      },
+      {
+        q: "Was kostet es, das Marketing prüfen zu lassen?",
+        kopf: "Ab 2.900 Euro netto als Fixpreis.",
+        text: "Der Preis richtet sich nach der Zahl der Personen, die wir interviewen, nicht nach Stunden. Das Erstgespräch mit rund 30 Minuten ist kostenlos. Alle Stufen stehen auf der Preisseite.",
+      },
+      {
+        q: "Wie lange dauert die Prüfung?",
+        kopf: "Vier bis sechs Wochen.",
+        text: "Dein eigener Aufwand liegt bei rund zwei Stunden für Zielgespräch, Freigabe und Präsentation. Ein Interview dauert für jede Person 15 bis 30 Minuten, am Handy oder am Computer.",
+      },
+      {
+        q: "Ist das eine Kritik an unserer Agentur?",
+        kopf: "Nein.",
+        text: "Eine Agentur setzt um, was im Briefing steht. Wir prüfen, ob das Briefing stimmt: ob die Botschaft das trifft, wofür Kunden wirklich kaufen. Das Ergebnis ist eine Grundlage, mit der deine Agentur gezielter arbeiten kann. Du kannst es gemeinsam mit ihr durchgehen.",
+      },
+      {
+        q: "Setzt ihr danach auch um?",
+        kopf: "Nein.",
+        text: "Kampagnen, Website und Gestaltung bleiben bei deinem Team oder deiner Agentur. So bleibt die Prüfung unabhängig, und wir können dir auch sagen, was du dir sparen kannst.",
+      },
+      {
+        q: "Könnt ihr versprechen, dass danach mehr Anfragen kommen?",
+        kopf: "Nein, eine Zahl versprechen wir nicht.",
+        text: "Wir sagen zu, dass wir messen: mit deinen Zahlen, vorher und nachher. Nach sechs Monaten zeigt ein kurzer Puls, was umgesetzt ist und ob sich etwas bewegt hat.",
+      },
+      {
+        q: "Für welche Unternehmen ist das gedacht?",
+        kopf: "Für Unternehmen im deutschsprachigen Raum, die Geld für Werbung ausgeben und wissen wollen, ob es richtig eingesetzt ist.",
+        text: "Meist sind es Betriebe mit 10 bis 100 Leuten: produzierende Unternehmen, Dienstleister und Familienbetriebe vor der Übergabe. Die Interviews gibt es auf Deutsch, Englisch, Italienisch und Kroatisch.",
       },
     ],
   },
