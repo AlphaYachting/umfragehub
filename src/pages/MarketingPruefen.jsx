@@ -63,8 +63,8 @@ const SIGNALE = [
 const ABLAUF = [
   {
     nr: "01",
-    titel: "Blick von außen",
-    text: "Wir sehen uns an, was dein Unternehmen heute öffentlich sagt: Website, Anzeigen, Suche und KI-Suche.",
+    titel: "Erstgespräch",
+    text: "30 Minuten, kostenlos. Wir hören zu und sagen dir offen, ob eine Prüfung in deiner Lage Sinn ergibt.",
   },
   {
     nr: "02",
@@ -188,8 +188,8 @@ export default function MarketingPruefen() {
               Woran du merkst, dass eine Prüfung <span style={{ color: F.akzent }}>fällig ist.</span>
             </h2>
             <p className="mt-5" style={{ ...TEXT_STIL, color: F.daempft }}>
-              Trifft eines davon zu, lohnt sich der Blick von außen. Treffen mehrere zu, verliert dein Marketing
-              sehr wahrscheinlich Geld an einer Stelle, die du von innen nicht siehst.
+              Trifft eines davon zu, lohnt sich der Blick von außen. Treffen mehrere zu, liegt die Lücke meist an
+              einer Stelle, die du von innen nicht siehst.
             </p>
           </div>
           <ol className="flex flex-col">
