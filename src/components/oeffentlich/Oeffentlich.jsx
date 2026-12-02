@@ -359,6 +359,7 @@ export function Fuss({ dunkel = false, hintergrund }) {
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
           <Link to="/" className="hover:underline" style={{ color: farbe }}>Zur Startseite</Link>
+          <Link to="/marketing-pruefen" className="hover:underline" style={{ color: farbe }}>Marketing prüfen</Link>
           <Link to="/preise" className="hover:underline" style={{ color: farbe }}>Preise</Link>
           {wissenImMenue() && <Link to="/wissen" className="hover:underline" style={{ color: farbe }}>Wissen</Link>}
           <Link to="/ueber-uns" className="hover:underline" style={{ color: farbe }}>Über uns</Link>
