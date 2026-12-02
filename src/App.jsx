@@ -39,6 +39,8 @@ const ModulVertrieb = lazy(() => import('@/pages/modul/Vertrieb'));
 const UeberUns = lazy(() => import('@/pages/UeberUns'));
 const Kontakt = lazy(() => import('@/pages/Kontakt'));
 const Preise = lazy(() => import('@/pages/Preise'));
+// Prüfstein-Seite (02.12.2026): beantwortet die Frage "Wer prüft, ob unser Marketing wirkt?"
+const MarketingPruefen = lazy(() => import('@/pages/MarketingPruefen'));
 // Rechtstexte (02.11.2026): nur über den Fuß verlinkt
 const Impressum = lazy(() => import('@/pages/Impressum'));
 const Datenschutz = lazy(() => import('@/pages/Datenschutz'));
@@ -113,6 +115,7 @@ const AuthenticatedApp = () => {
       <Route path="/kontakt" element={<Kontakt />} />
       {/* Öffentlich: Preise mit Rechner */}
       <Route path="/preise" element={<Preise />} />
+      <Route path="/marketing-pruefen" element={<MarketingPruefen />} />
       {/* Öffentlich: Rechtstexte, nur im Fuß verlinkt */}
       <Route path="/impressum" element={<Impressum />} />
       <Route path="/datenschutz" element={<Datenschutz />} />
