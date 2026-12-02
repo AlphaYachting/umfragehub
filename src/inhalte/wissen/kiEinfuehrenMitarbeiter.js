@@ -1,12 +1,12 @@
 // Beitrag Nr. 19 im Wissensbereich: /wissen/ki-einfuehren-mitarbeiter
 // Inhalte aus n10.py und grafik_n10.py (Arbeitsfläche andi fragt. Produktseite), umgewandelt am 05.11.2026.
-// Status entwurf. Belege im Projekt unter analyse/.
+// Status freigegeben. Belege im Projekt unter analyse/.
 const beitrag = {
   "slug": "ki-einfuehren-mitarbeiter",
   "nr": 19,
-  "status": "entwurf",
-  "geprueft": null,
-  "erschienen": null,
+  "status": "freigegeben",
+  "geprueft": "2026-11-05",
+  "erschienen": "2026-12-02",
   "aktualisiert": null,
   "leitartikel": false,
   "modul": "team",

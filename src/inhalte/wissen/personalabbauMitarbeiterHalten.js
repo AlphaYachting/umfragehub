@@ -1,12 +1,12 @@
 // Beitrag Nr. 21 im Wissensbereich: /wissen/personalabbau-mitarbeiter-halten
 // Inhalte aus n12.py und grafik_n12.py (Arbeitsfläche andi fragt. Produktseite), umgewandelt am 05.11.2026.
-// Status entwurf. Belege im Projekt unter analyse/.
+// Status freigegeben. Belege im Projekt unter analyse/.
 const beitrag = {
   "slug": "personalabbau-mitarbeiter-halten",
   "nr": 21,
-  "status": "entwurf",
-  "geprueft": null,
-  "erschienen": null,
+  "status": "freigegeben",
+  "geprueft": "2026-11-05",
+  "erschienen": "2026-12-02",
   "aktualisiert": null,
   "leitartikel": false,
   "modul": "team",

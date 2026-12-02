@@ -1,12 +1,12 @@
 // Beitrag Nr. 28 im Wissensbereich: /wissen/streuverluste-werbung
 // Inhalte aus n19.py und grafik_n19.py (Arbeitsfläche andi fragt. Produktseite), umgewandelt am 05.11.2026.
-// Status entwurf. Belege im Projekt unter analyse/.
+// Status freigegeben. Belege im Projekt unter analyse/.
 const beitrag = {
   "slug": "streuverluste-werbung",
   "nr": 28,
-  "status": "entwurf",
+  "status": "freigegeben",
   "geprueft": "2026-12-02",
-  "erschienen": null,
+  "erschienen": "2026-12-02",
   "aktualisiert": null,
   "leitartikel": false,
   "modul": "kunden",

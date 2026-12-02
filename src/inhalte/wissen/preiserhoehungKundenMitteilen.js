@@ -1,12 +1,12 @@
 // Beitrag Nr. 22 im Wissensbereich: /wissen/preiserhoehung-kunden-mitteilen
 // Inhalte aus n13.py und grafik_n13.py (Arbeitsfläche andi fragt. Produktseite), umgewandelt am 05.11.2026.
-// Status entwurf. Belege im Projekt unter analyse/.
+// Status freigegeben. Belege im Projekt unter analyse/.
 const beitrag = {
   "slug": "preiserhoehung-kunden-mitteilen",
   "nr": 22,
-  "status": "entwurf",
-  "geprueft": null,
-  "erschienen": null,
+  "status": "freigegeben",
+  "geprueft": "2026-11-05",
+  "erschienen": "2026-12-02",
   "aktualisiert": null,
   "leitartikel": false,
   "modul": "kunden",

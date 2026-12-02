@@ -1,12 +1,12 @@
 // Beitrag Nr. 23 im Wissensbereich: /wissen/vertrieb-ankurbeln
 // Inhalte aus n14.py und grafik_n14.py (Arbeitsfläche andi fragt. Produktseite), umgewandelt am 05.11.2026.
-// Status entwurf. Belege im Projekt unter analyse/.
+// Status freigegeben. Belege im Projekt unter analyse/.
 const beitrag = {
   "slug": "vertrieb-ankurbeln",
   "nr": 23,
-  "status": "entwurf",
-  "geprueft": null,
-  "erschienen": null,
+  "status": "freigegeben",
+  "geprueft": "2026-11-05",
+  "erschienen": "2026-12-02",
   "aktualisiert": null,
   "leitartikel": false,
   "modul": "vertrieb",

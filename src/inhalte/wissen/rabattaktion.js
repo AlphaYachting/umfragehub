@@ -1,12 +1,12 @@
 // Beitrag Nr. 29 im Wissensbereich: /wissen/rabattaktion-lohnt-sich
 // Inhalte aus n20.py und grafik_n20.py (Arbeitsfläche andi fragt. Produktseite), umgewandelt am 05.11.2026.
-// Status entwurf. Belege im Projekt unter analyse/.
+// Status freigegeben. Belege im Projekt unter analyse/.
 const beitrag = {
   "slug": "rabattaktion-lohnt-sich",
   "nr": 29,
-  "status": "entwurf",
+  "status": "freigegeben",
   "geprueft": "2026-12-02",
-  "erschienen": null,
+  "erschienen": "2026-12-02",
   "aktualisiert": null,
   "leitartikel": false,
   "modul": "vertrieb",

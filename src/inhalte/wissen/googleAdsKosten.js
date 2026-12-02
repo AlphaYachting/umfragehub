@@ -1,12 +1,12 @@
 // Beitrag Nr. 27 im Wissensbereich: /wissen/google-ads-kosten
 // Inhalte aus n18.py und grafik_n18.py (Arbeitsfläche andi fragt. Produktseite), umgewandelt am 05.11.2026.
-// Status entwurf. Belege im Projekt unter analyse/.
+// Status freigegeben. Belege im Projekt unter analyse/.
 const beitrag = {
   "slug": "google-ads-kosten",
   "nr": 27,
-  "status": "entwurf",
+  "status": "freigegeben",
   "geprueft": "2026-12-02",
-  "erschienen": null,
+  "erschienen": "2026-12-02",
   "aktualisiert": null,
   "leitartikel": false,
   "modul": "positionierung",
