@@ -319,8 +319,8 @@ export default function Positionierung() {
             <Etikett>Der nächste Schritt</Etikett>
             <h3 className="mt-2.5 text-[28px] leading-[1.15] font-bold">Aus der Erkenntnis wird ein Auftritt.</h3>
             <p className="mt-2.5 leading-[1.6]" style={{ color: F.daempft }}>
-              Das Interview ist der Kern des ANDI-Markenprüfstands von Rittler &amp; Co. Auf Wunsch setzen wir die
-              Positionierung gleich um, von der Botschaft bis zur Website.
+              Das Interview ist der Kern des ANDI-Markenprüfstands von Rittler &amp; Co. Mit dem Ergebnis arbeitet dein
+              Team oder deine Agentur weiter, von der Botschaft bis zur Website.
             </p>
           </div>
           <a
