@@ -310,6 +310,14 @@ const beitrag = {
         {
           "typ": "tipp",
           "text": "Kunden, die wegen des Preises kaufen, brauchen eine andere Begründung als Kunden, die wegen deiner Leistung bleiben."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Die vier Fragen oben beantworten Kunden ehrlicher, wenn ihre Antwort nicht eins zu eins bei dir landet und gerade keine Erhöhung im Raum steht. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinen Kunden, ausgewertet von Menschen bei Rittler & Co. Du weißt danach, was welche Kundengruppe an dir hat, und begründest die Erhöhung mit genau dem.",
+          "knopf": {
+            "text": "So läuft das Kunden-Interview",
+            "ziel": "/kunden"
+          }
         }
       ]
     },

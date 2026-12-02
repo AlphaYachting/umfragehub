@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowDown, BookOpen, Lightbulb } from "lucide-react";
+import { ArrowDown, ArrowRight, BookOpen, Lightbulb } from "lucide-react";
 import { F } from "@/components/oeffentlich/Oeffentlich";
 import { GRAFIK_ARTEN, NUMMERIERTE_GRAFIKEN } from "@/components/oeffentlich/wissen/Grafiken";
 import { beitragNachSlug, istSichtbar } from "@/inhalte/wissen";
@@ -349,12 +349,32 @@ function Bild({ b }) {
   );
 }
 
+// Kasten "So hilft dir andi fragt.": zeigt mitten im Beitrag, wie wir beim gerade beschriebenen Problem helfen.
+function Hilfe({ b }) {
+  return (
+    <aside aria-label="So hilft dir andi fragt." className="mb-7 px-6 py-[22px] rounded-[18px]" style={{ background: F.hauch, border: `2px solid ${F.akzent}` }}>
+      <p className="text-[13px] font-bold uppercase tracking-[0.12em]" style={{ color: F.link }}>So hilft dir andi fragt.</p>
+      <p className="mt-2 text-[17px] leading-[1.6]" style={{ color: F.text }}><Text>{b.text}</Text></p>
+      {b.knopf?.ziel && (
+        <Link
+          to={b.knopf.ziel}
+          className="mt-3.5 inline-flex items-center gap-2 min-h-[48px] px-[22px] rounded text-sm font-semibold uppercase tracking-[0.04em] text-white no-underline"
+          style={{ background: F.dunkel }}
+        >
+          {b.knopf.text} <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      )}
+    </aside>
+  );
+}
+
 const ARTEN = {
   absatz: Absatz,
   liste: Liste,
   schritte: Schritte,
   begriff: (p) => <Kasten {...p} art="begriff" />,
   tipp: (p) => <Kasten {...p} art="tipp" />,
+  hilfe: Hilfe,
   zitat: Zitat,
   tabelle: Tabelle,
   ablauf: Ablauf,

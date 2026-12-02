@@ -259,6 +259,14 @@ const beitrag = {
           ],
           "fazit": "Eine knappe Lohnrunde schiebt manche nach unten. Was sie rechts hält, sind die Hebel außer Geld.",
           "unterschrift": "Eigene Darstellung von andi fragt. zur Veranschaulichung, keine Daten."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Wo deine Leute in diesen vier Feldern stehen und was sie im Alltag hält, siehst du von außen kaum. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinem Team, ausgewertet von Menschen bei Rittler & Co. Du erfährst, welche Hebel außer Geld bei euch wirklich zählen, und setzt Zeit und knappes Budget dort ein, wo sie am ehesten wirken.",
+          "knopf": {
+            "text": "So läuft das Team-Interview",
+            "ziel": "/team"
+          }
         }
       ]
     },

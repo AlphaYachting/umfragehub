@@ -365,6 +365,14 @@ const beitrag = {
           ],
           "fazit": "Jedes Nein ist eine Stelle, an der die Plattform für dich raten muss.",
           "unterschrift": "Eigene Darstellung von andi fragt. Kein wissenschaftlicher Test, sondern eine Denkhilfe."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Hinter jedem Nein steckt eine Frage, die deine Kunden beantworten können: wofür sie dich holen, was sie zweifeln ließ und womit sie dich vergleichen. Mit andi fragt. stellen wir genau diese Fragen in anonymen Interviews, getrennt nach Kundengruppen. Du bekommst die Kaufgründe und die Sätze für Startseite, Zielseiten und Anzeigen, mit denen deine Agentur oder dein Team die Signale schärft.",
+          "knopf": {
+            "text": "So läuft das Kunden-Interview",
+            "ziel": "/kunden"
+          }
         }
       ]
     },

@@ -180,6 +180,14 @@ const beitrag = {
           ],
           "beschreibung": "Im Austrittsgespräch nennen 38 Prozent das Gehalt und 4 Prozent die Führung. Eineinhalb Jahre später sind es 12 Prozent für das Gehalt und 24 Prozent für die Führung.",
           "unterschrift": "Genannter Hauptgrund für die Kündigung. Mit Abstand rückt die Führung nach vorne, das Gehalt nach hinten. Quelle: zitiert bei David G. Allen, Retaining Talent, SHRM Foundation 2008."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Den echten Grund erfährst du oft erst, wenn jemand schon weg ist, und selbst dann nicht immer. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinem Team, solange alle noch da sind. Menschen bei Rittler & Co werten aus, du siehst keine Namen. Du erfährst, was gute Leute hält und was sie bremst, und hast Zeit, etwas zu ändern.",
+          "knopf": {
+            "text": "So läuft das Team-Interview",
+            "ziel": "/team"
+          }
         }
       ]
     },

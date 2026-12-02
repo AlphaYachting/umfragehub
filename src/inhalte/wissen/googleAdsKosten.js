@@ -401,6 +401,14 @@ const beitrag = {
         {
           "typ": "absatz",
           "text": "Das ist keine Garantie. Was realistisch ist, zeigen nur deine Zahlen. Kennst du die Anfragen pro Besucher nicht, hol dir diese Zahl zuerst."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Dein Werbekonto zeigt dir Klicks und Kosten. Warum Besucher nicht anfragen und warum Anfragen nicht zu Aufträgen werden, wissen deine Kunden und dein Verkauf. Genau das holen wir mit andi fragt. in anonymen Interviews ein und machen daraus einen Kaufgrund, den Anzeige, Website und Verkauf gemeinsam erzählen. Trag deine Werte heute in den Rechner ein und nach der neuen Botschaft noch einmal. Dann siehst du, was sich bewegt hat.",
+          "knopf": {
+            "text": "So läuft das Positionierungs-Interview",
+            "ziel": "/positionierung"
+          }
         }
       ]
     },

@@ -177,6 +177,14 @@ const beitrag = {
         {
           "typ": "tipp",
           "text": "Ändere nichts Sichtbares am Auftritt, nur weil es dir alt vorkommt. Für Stammkunden steht das Gewohnte oft für Verlässlichkeit. Erst wenn du weißt, was trägt, lohnt sich ein neuer Auftritt."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Was wirklich trägt, sagen Stammkunden und Team der neuen Führung selten von sich aus. Mit andi fragt. klären wir zuerst mit dir und dem Übergeber die richtigen Fragen und führen dann anonyme Interviews mit Kunden und Team, ausgewertet von Menschen bei Rittler & Co. Du weißt, worauf du aufbauen kannst, bevor du Logo, Website oder Slogan anfasst, und hast die Grundlage für deine Positionierung.",
+          "knopf": {
+            "text": "So läuft das Positionierungs-Interview",
+            "ziel": "/positionierung"
+          }
         }
       ]
     },

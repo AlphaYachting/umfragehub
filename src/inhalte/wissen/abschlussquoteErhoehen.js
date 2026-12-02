@@ -323,6 +323,14 @@ const beitrag = {
           ],
           "beschreibung": "Ein Balken für die gesamte Kaufzeit. 17 Prozent davon sind pink: Zeit mit allen Anbietern zusammen. Davon etwa 5 bis 6 Prozent kräftig pink: Zeit für einen einzelnen Anbieter.",
           "unterschrift": "Geschäft mit Firmenkunden. Quelle: Gartner, The B2B Buying Journey."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Wenn Kunden deinem Vertrieb oft sagen, ihr seid zu teuer, bleibt offen, ob sie den Unterschied nicht sehen oder sich gar nicht entscheiden. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinen Verkäufern und deinen Kunden. Menschen bei Rittler & Co werten aus. Du weißt danach, woran deine Angebote hängen und was drinstehen muss, damit sie überzeugen.",
+          "knopf": {
+            "text": "So läuft das Vertriebs-Interview",
+            "ziel": "/vertrieb"
+          }
         }
       ]
     },

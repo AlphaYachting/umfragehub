@@ -142,6 +142,14 @@ const beitrag = {
           "unterschrift": "Eigener Vorschlag. Passe die Tage an deinen Betrieb an."
         },
         {
+          "typ": "hilfe",
+          "text": "Für die zweite Phase brauchst du Antworten, die Team und Kunden der neuen Führung selten offen geben. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinem Team und deinen Kunden. Menschen bei Rittler & Co werten aus. So hast du vor der dritten Phase ein ehrliches Bild, nicht nur Eindrücke aus Einzelgesprächen, und entscheidest über Marke, Website und Vertrieb auf fester Grundlage.",
+          "knopf": {
+            "text": "So läuft das Team-Interview",
+            "ziel": "/team"
+          }
+        },
+        {
           "typ": "absatz",
           "text": "Was warten kann, auch wenn es dich in den Fingern juckt, zeigt die Gegenüberstellung:"
         },

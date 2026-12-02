@@ -355,6 +355,14 @@ const beitrag = {
           "unterschrift": "Eigene Darstellung von andi fragt. zur Veranschaulichung, keine Daten."
         },
         {
+          "typ": "hilfe",
+          "text": "In welchem Feld dein Team steht, sagen dir die Leute, die KI auf eigene Faust nutzen oder sich Sorgen machen, selten im Gang. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinem Team, ausgewertet von Menschen bei Rittler & Co. Du siehst, wo ihr steht, und weißt, ob du zuerst Regeln, Gespräche oder Schulung brauchst.",
+          "knopf": {
+            "text": "So läuft das Team-Interview",
+            "ziel": "/team"
+          }
+        },
+        {
           "typ": "tipp",
           "text": "Fang mit einer Aufgabe an, die alle nervt, etwa Protokolle oder Angebotstexte. Wenn KI dort spürbar hilft, überzeugt das mehr als jede Präsentation."
         }

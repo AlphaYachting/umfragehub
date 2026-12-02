@@ -256,6 +256,14 @@ const beitrag = {
         {
           "typ": "tipp",
           "text": "Rechne mit dem Deckungsbeitrag der Warengruppe, die du rabattierst, nicht mit dem Schnitt des Betriebs. Werbekosten pro Verkauf sind das Werbebudget der Aktion geteilt durch die Verkäufe, im Großhandel samt Flyer und Katalog. Der Rechner ersetzt keine Kalkulation."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Der Rechner zeigt, was ein Rabatt kostet. Ob du ihn brauchst, hängt davon ab, warum deine Kunden bei dir kaufen und bei welchen der Preis wirklich entscheidet. Das fragen wir mit andi fragt. in anonymen Interviews bei Kunden und Vertrieb. Danach siehst du, wo ein Rabatt Kunden bringt und wo ein guter Grund mehr trägt.",
+          "knopf": {
+            "text": "So läuft das Vertriebs-Interview",
+            "ziel": "/vertrieb"
+          }
         }
       ]
     },

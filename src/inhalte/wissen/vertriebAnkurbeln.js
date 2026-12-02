@@ -256,6 +256,14 @@ const beitrag = {
         {
           "typ": "absatz",
           "text": "Den Kaufgrund kennt am Ende nur der Kunde. Dein Vertrieb vermutet ihn, oft richtig, manchmal nicht. Laut dem internationalen Studienanbieter Gartner verbringen B2B-Käufer nur rund 17 % ihrer Kaufzeit im Gespräch mit möglichen Anbietern, und bei komplexen Käufen entscheiden typischerweise 6 bis 10 Personen mit. Vieles passiert also, ohne dass dein Verkäufer dabei ist."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Ob ein Kunde aus Bedarf bestellt oder nur auf Vorrat kauft, kann dein Vertrieb oft nur vermuten. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinen Verkäufern und deinen Kunden, ausgewertet von Menschen bei Rittler & Co. Du siehst, welche Kundengruppen aus Bedarf kaufen und welche abwarten, und planst Zeit und Kapazität dort, wo der Bedarf bleibt.",
+          "knopf": {
+            "text": "So läuft das Vertriebs-Interview",
+            "ziel": "/vertrieb"
+          }
         }
       ]
     },

@@ -257,6 +257,14 @@ const beitrag = {
         {
           "typ": "absatz",
           "text": "Und Kunden denken weniger über Unterschiede nach, als Unternehmen hoffen. In einer Studie über 17 Märkte hielten im Schnitt nur 17 % der Nutzer ihre Marke für anders oder einzigartig (Romaniuk, Sharp und Ehrenberg, 2007). Ein Alleinstellungsmerkmal muss deshalb einfach und konkret sein. Ein abstraktes Versprechen geht im Alltag der Kunden unter."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Was Kunden an dir schätzen, ist für dich oft so selbstverständlich, dass du es nicht mehr siehst. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen, dann antworten Stammkunden und Team in anonymen Interviews, und Menschen bei Rittler & Co werten aus. Du bekommst die Gründe, warum Kunden bei dir kaufen, in ihren eigenen Worten: einfach und konkret genug für Website, Angebot und Verkaufsgespräch.",
+          "knopf": {
+            "text": "So läuft das Positionierungs-Interview",
+            "ziel": "/positionierung"
+          }
         }
       ]
     },

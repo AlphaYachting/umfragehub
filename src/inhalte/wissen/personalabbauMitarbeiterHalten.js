@@ -305,6 +305,14 @@ const beitrag = {
         {
           "typ": "tipp",
           "text": "Bereite deine Führungskräfte vor, bevor du informierst. Die Fragen landen am nächsten Morgen bei ihnen, nicht bei dir. Gib ihnen Gründe, Kriterien und die Antworten, die du schon hast."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Ob die Bleibenden den Abbau als fair erleben und wissen, wie es weitergeht, hörst du im Gang selten. Mit andi fragt. klären wir einige Wochen danach zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinem Team, ausgewertet von Menschen bei Rittler & Co. Du erfährst ohne Namen, wo Vertrauen oder Klarheit fehlen, und kannst nachsteuern, solange gute Leute noch da sind.",
+          "knopf": {
+            "text": "So läuft das Team-Interview",
+            "ziel": "/team"
+          }
         }
       ]
     },

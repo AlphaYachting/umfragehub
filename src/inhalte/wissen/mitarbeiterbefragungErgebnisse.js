@@ -185,6 +185,14 @@ const beitrag = {
         {
           "typ": "tipp",
           "text": "Stell die Ergebnisse persönlich vor und sag dazu, was du nicht änderst und warum. Das schafft mehr Vertrauen als eine lange Liste von Versprechen."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Zwei Dinge schafft man im eigenen Haus schwer: Fragen, die genau deine Entscheidung treffen, und Antworten, bei denen sich niemand beobachtet fühlt. Mit andi fragt. klären wir zuerst mit dir, was du wissen musst, und führen dann anonyme Interviews mit deinem Team, ausgewertet von Menschen bei Rittler & Co. Du bekommst wenige Maßnahmen statt vieler Balken und aus denselben Antworten Sätze für deine Arbeitgebermarke.",
+          "knopf": {
+            "text": "So läuft das Team-Interview",
+            "ziel": "/team"
+          }
         }
       ]
     },
