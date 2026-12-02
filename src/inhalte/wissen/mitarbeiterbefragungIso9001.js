@@ -257,6 +257,14 @@ const beitrag = {
           ],
           "fazit": "Ein Auditor will sehen, dass du rechts oben hinarbeitest, nicht dass du schon dort bist.",
           "unterschrift": "Eigene Darstellung von andi fragt. zur Veranschaulichung, keine Daten."
+        },
+        {
+          "typ": "hilfe",
+          "text": "In welchem Feld dein Team steht, zeigt dir kein Durchschnittswert für das Betriebsklima. Mit andi fragt. klären wir zuerst mit dir, welche Ziele und Abläufe auf den Prüfstand gehören, und führen dann anonyme Interviews mit deinem Team, ausgewertet von Menschen bei Rittler & Co. Du weißt vor dem Audit, wo es hakt, und kannst Maßnahmen begründen. Ob das als Nachweis reicht, entscheidet dein Auditor.",
+          "knopf": {
+            "text": "So läuft das Team-Interview",
+            "ziel": "/team"
+          }
         }
       ]
     },

@@ -168,6 +168,14 @@ const beitrag = {
         {
           "typ": "tipp",
           "text": "Frag nicht, ob der Name modern genug klingt. Frag, was Kunden mit ihm verbinden. Lautet die Antwort Verlässlichkeit, ist der Name ein Wert und keine Altlast."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Was Kunden mit eurem Namen verbinden, kennt ihr beide nur aus eurer eigenen Sicht, und genau dort gehen eure Meinungen oft auseinander. Mit andi fragt. klären wir zuerst mit Übergeber und Nachfolge die richtigen Fragen und führen dann anonyme Interviews mit Stammkunden und Team, ausgewertet von Menschen bei Rittler & Co. Ihr bekommt Antworten, über die ihr gemeinsam reden könnt, und daraus eine Positionierung, die beide Generationen tragen.",
+          "knopf": {
+            "text": "So läuft das Positionierungs-Interview",
+            "ziel": "/positionierung"
+          }
         }
       ]
     },

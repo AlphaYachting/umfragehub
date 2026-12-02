@@ -209,6 +209,14 @@ const beitrag = {
         {
           "typ": "tipp",
           "text": "Trefft euch für das Marketing nicht nebenbei, sondern zu einem festen Termin mit Tagesordnung. Und vereinbart vorher, auf welcher Grundlage ihr entscheidet."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Eine solche Grundlage können die Antworten eurer Kunden und eures Teams sein. Mit andi fragt. klären wir zuerst mit euch die richtigen Fragen, sodass die Annahmen jedes Gesellschafters geprüft werden, und führen dann anonyme Interviews. Menschen bei Rittler & Co werten aus. Ihr redet danach über dieselben Antworten statt über Meinungen und habt die Basis für eine Positionierung, die alle mittragen können.",
+          "knopf": {
+            "text": "So läuft das Positionierungs-Interview",
+            "ziel": "/positionierung"
+          }
         }
       ]
     },

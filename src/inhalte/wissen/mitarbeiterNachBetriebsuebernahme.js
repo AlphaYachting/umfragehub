@@ -183,6 +183,14 @@ const beitrag = {
           ],
           "fazit": "Mit den Leuten oben rechts sprichst du in den ersten Wochen, nicht erst nach Monaten.",
           "unterschrift": "Arbeitshilfe zur Einordnung deines Teams, keine Erhebung."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Wer ans Gehen denkt, sagt das der neuen Führung in den ersten Monaten kaum ins Gesicht. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinem ganzen Team, ausgewertet von Menschen bei Rittler & Co. Du siehst ohne Namen, welche Sorgen umgehen und was Leute zum Bleiben brauchen, und gehst mit den richtigen Themen in die Einzelgespräche.",
+          "knopf": {
+            "text": "So läuft das Team-Interview",
+            "ziel": "/team"
+          }
         }
       ]
     },

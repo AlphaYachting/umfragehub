@@ -276,6 +276,14 @@ const beitrag = {
           ]
         },
         {
+          "typ": "hilfe",
+          "text": "Ob ein Kunde nach der Übergabe bleibt oder leise weniger bestellt, erfährst du beim Antrittsbesuch selten. Mit andi fragt. klären wir zuerst mit euch die richtigen Fragen und führen dann anonyme Interviews mit euren Kunden, ausgewertet von Menschen bei Rittler & Co. Du erfährst früh, wo Kunden unsicher sind und was sie von der Nachfolge brauchen, um zu bleiben.",
+          "knopf": {
+            "text": "So läuft das Kunden-Interview",
+            "ziel": "/kunden"
+          }
+        },
+        {
           "typ": "tabelle",
           "kopf": [
             "Kundenbesuch",

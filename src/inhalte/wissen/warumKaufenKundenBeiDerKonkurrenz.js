@@ -181,6 +181,14 @@ const beitrag = {
           ],
           "fazit": "Wer nur den Einkäufer fragt, kennt eine von vielen Stimmen.",
           "unterschrift": "Umfrage unter 632 Firmenkunden. Quelle: Gartner, veröffentlicht Mai 2025. Im Mittelstand sind die Gremien meist kleiner."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Den kleinen Vorbehalt deiner bloß zufriedenen Kunden kennst du meist nicht, und im Einkaufsgremium hat oft jeder seinen eigenen. Mit andi fragt. klären wir zuerst mit dir, welche Kunden wir fragen, und führen dann anonyme Interviews, nicht nur mit dem Einkäufer. Menschen bei Rittler & Co werten aus. Du erfährst, was Kunden zögern lässt, bevor sie leise weniger bestellen, und womit du sie hältst.",
+          "knopf": {
+            "text": "So läuft das Kunden-Interview",
+            "ziel": "/kunden"
+          }
         }
       ]
     },

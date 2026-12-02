@@ -359,6 +359,14 @@ const beitrag = {
           "text": "**Was die Führung oft anders sieht:** Wenn du freigibst, achtest du wahrscheinlich auf Rechtschreibung, Ton und Logo. Den Kaufgrund prüfst du selten, weil du ihn zu kennen glaubst. In einer Umfrage des SEO-Anbieters Ahrefs unter 301 Marketern hielten 43 % der Gründer und Inhaber ihre KI-Texte für besser als menschliche, bei Mitarbeitenden auf Junior- und mittlerer Ebene waren es 17 % (2026, Region nicht angegeben)."
         },
         {
+          "typ": "hilfe",
+          "text": "Den Kaufgrund bestätigt dir keine Checkliste, nur deine Kunden und die Leute, die täglich mit ihnen arbeiten. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit Kunden und Team, ausgewertet von Menschen bei Rittler & Co. Du weißt danach, was Kunden an dir schätzen und in welchen Worten sie es sagen, und erkennst vor der Freigabe, ob ein Text an ihnen vorbeigeht.",
+          "knopf": {
+            "text": "So läuft das Positionierungs-Interview",
+            "ziel": "/positionierung"
+          }
+        },
+        {
           "typ": "aufbau",
           "titel": "Was prüft wer?",
           "spalten": [

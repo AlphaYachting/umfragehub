@@ -256,6 +256,14 @@ const beitrag = {
         {
           "typ": "absatz",
           "text": "Für die KI ist das entscheidend, so unsere Sicht: Wenn du sie mit dem Bild der Führung fütterst, schreibt sie das Bild der Führung, nur flüssiger."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Ob dein Lieblingsargument auch der Grund ist, warum Kunden bei dir kaufen, siehst du von innen kaum. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit Kunden und Team, ausgewertet von Menschen bei Rittler & Co. Du bekommst deinen bestätigten Unterschied in den Worten deiner Kunden: genau das, was kein Sprachmodell im Netz findet.",
+          "knopf": {
+            "text": "So läuft das Positionierungs-Interview",
+            "ziel": "/positionierung"
+          }
         }
       ]
     },

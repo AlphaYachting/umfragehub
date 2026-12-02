@@ -755,6 +755,169 @@ function Vierfeld({ b }) {
   );
 }
 
+// Interaktive Rechner (Werbekosten und Rabatt). Gleiche Rechenregeln wie auf der Arbeitsfläche (interaktiv.py).
+// Startwerte kommen aus dem Beitrag und sind immer als Beispielwerte gekennzeichnet (b.hinweis).
+const zahlFmt = (n, d) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString("de-DE", { minimumFractionDigits: d, maximumFractionDigits: d });
+const stellen = (schritt) => (String(schritt).split(".")[1] || "").length;
+const anzeigeWert = (f, w) =>
+  f.einheit === "€" ? `${zahlFmt(w, stellen(f.schritt) ? 2 : 0)} €` : `${zahlFmt(w, stellen(f.schritt))}${f.einheit ? ` ${f.einheit}` : ""}`;
+const euro = (n) => `${zahlFmt(n, 0)} €`;
+
+const RECHNE = {
+  kunde: (v) => {
+    const klicks = v.budget / v.klickpreis;
+    const anf1 = (klicks * v.anfrage) / 100, kun1 = (anf1 * v.abschluss) / 100;
+    const anf2 = (klicks * v.anfrage2) / 100, kun2 = (anf2 * v.abschluss2) / 100;
+    const kpk1 = kun1 > 0 ? v.budget / kun1 : 0, kpk2 = kun2 > 0 ? v.budget / kun2 : 0;
+    const max = Math.max(kpk1, kpk2) || 1;
+    let satz;
+    if (kpk2 > 0 && kpk2 < kpk1) satz = `Gleiches Budget, gleicher Klickpreis: Jeder neue Kunde kostet dich ${euro(kpk1 - kpk2)} weniger. Für gleich viele Kunden wie heute würden rund ${euro(kun1 * kpk2)} Budget reichen statt ${euro(v.budget)}.`;
+    else if (kpk2 > kpk1) satz = "Mit diesen Werten wird jeder Kunde teurer. Stell die Werte für die klarere Botschaft höher ein als heute.";
+    else satz = "Mit diesen Werten ändert sich nichts. Stell die Werte für die klarere Botschaft höher ein als heute.";
+    const zeilen = (a, k) => [{ label: "Klicks", wert: zahlFmt(klicks, 0) }, { label: "Anfragen", wert: zahlFmt(a, 1) }, { label: "Neue Kunden", wert: zahlFmt(k, 1) }];
+    return {
+      karten: [
+        { titel: "Heute", dunkel: false, zeilen: zeilen(anf1, kun1), grossLabel: "Kosten pro neuem Kunden", gross: euro(kpk1) },
+        { titel: "Mit klarerer Botschaft", dunkel: true, zeilen: zeilen(anf2, kun2), grossLabel: "Kosten pro neuem Kunden", gross: euro(kpk2) },
+      ],
+      balken: [
+        { label: "Kosten pro Kunde heute", wert: euro(kpk1), anteil: (kpk1 / max) * 100, akzent: false },
+        { label: "Mit klarerer Botschaft", wert: euro(kpk2), anteil: (kpk2 / max) * 100, akzent: true },
+      ],
+      satz,
+    };
+  },
+  rabatt: (v) => {
+    const db1 = v.marge - v.werbung, db2 = v.marge - v.rabatt - v.werbung;
+    const noetig = db2 > 0 ? (100 * db1) / db2 : 0;
+    let satz;
+    if (db1 <= 0) satz = "Schon ohne Rabatt bleibt nach der Werbung nichts übrig. Hier hilft kein Rabatt, sondern ein besserer Preis oder günstigere Kunden.";
+    else if (db2 <= 0) satz = "Mit diesem Rabatt verlierst du an jedem Verkauf Geld. Mehr Verkäufe machen es nur schlimmer.";
+    else satz = `Damit dir gleich viel bleibt wie ohne Rabatt, musst du statt 100 Stück rund ${zahlFmt(noetig, 0)} verkaufen, also ${zahlFmt(noetig - 100, 0)} % mehr.`;
+    const max = Math.max(100, noetig) || 1;
+    return {
+      karten: [
+        { titel: "Ohne Rabatt", dunkel: false, zeilen: [{ label: "Preis", wert: euro(100) }, { label: "Deckungsbeitrag", wert: euro(v.marge) }, { label: "Werbung pro Verkauf", wert: `- ${euro(v.werbung)}` }], grossLabel: "Bleibt je 100 € Listenpreis", gross: euro(db1) },
+        { titel: `Mit ${zahlFmt(v.rabatt, 0)} % Rabatt`, dunkel: true, zeilen: [{ label: "Preis", wert: euro(100 - v.rabatt) }, { label: "Deckungsbeitrag", wert: euro(v.marge - v.rabatt) }, { label: "Werbung pro Verkauf", wert: `- ${euro(v.werbung)}` }], grossLabel: "Bleibt je 100 € Listenpreis", gross: euro(db2) },
+      ],
+      balken: db1 > 0 && db2 > 0 ? [
+        { label: "Verkäufe ohne Rabatt", wert: "100 Stück", anteil: (100 / max) * 100, akzent: false },
+        { label: "Nötig mit Rabatt für gleich viel Ertrag", wert: `${zahlFmt(noetig, 0)} Stück`, anteil: (noetig / max) * 100, akzent: true },
+      ] : [],
+      satz,
+    };
+  },
+};
+
+function Werberechner({ b }) {
+  const [werte, setWerte] = useState(() => Object.fromEntries(b.gruppen.flatMap((g) => g.felder.map((f) => [f.id, f.wert]))));
+  const rechne = RECHNE[b.art];
+  if (!rechne) return null;
+  const r = rechne(werte);
+  const id = `rechner-${b._nr}`;
+  return (
+    <Grafik b={b}>
+      {b.hinweis && <p className="mt-2.5 text-[15px] leading-normal" style={{ color: F.daempft }}><Text>{b.hinweis}</Text></p>}
+      {b.gruppen.map((g, gi) => (
+        <fieldset key={g.titel} className="mt-[18px] border-0 p-0 m-0 min-w-0">
+          <legend className="mb-2.5 p-0 text-[13px] font-bold uppercase tracking-[0.12em]" style={{ color: gi === 0 ? F.daempft : F.link }}>{g.titel}</legend>
+          <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))]">
+            {g.felder.map((f) => (
+              <div key={f.id} className="flex flex-col gap-1 p-4 rounded-[14px] bg-white" style={{ border: gi === 0 ? `1px solid ${F.linie}` : `2px solid ${PINK}` }}>
+                <label htmlFor={`${id}-${f.id}`} className="text-[15px] font-bold leading-[1.35]" style={{ color: F.text }}>{f.label}</label>
+                <span aria-hidden="true" className="text-[26px] font-black leading-[1.2]" style={{ color: F.text }}>{anzeigeWert(f, werte[f.id])}</span>
+                <input
+                  id={`${id}-${f.id}`}
+                  type="range"
+                  min={f.min}
+                  max={f.max}
+                  step={f.schritt}
+                  value={werte[f.id]}
+                  onChange={(e) => setWerte((w) => ({ ...w, [f.id]: Number(e.target.value) }))}
+                  aria-valuetext={anzeigeWert(f, werte[f.id])}
+                  className="w-full h-11 m-0 cursor-pointer"
+                  style={{ accentColor: PINK }}
+                />
+              </div>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+      <div aria-live="polite" className="mt-[22px] grid gap-3 grid-cols-[repeat(auto-fit,minmax(min(100%,230px),1fr))]">
+        {r.karten.map((c) => (
+          <div key={c.titel} className="flex flex-col gap-2 p-5 rounded-2xl" style={{ background: c.dunkel ? F.dunkel : "#ffffff" }}>
+            <p className="text-[13px] font-bold uppercase tracking-[0.12em]" style={{ color: c.dunkel ? "#ff8fa8" : F.daempft }}>{c.titel}</p>
+            {c.zeilen.map((z) => (
+              <div key={z.label} className="flex justify-between gap-3 text-[15px]" style={{ color: c.dunkel ? "#e6e6e6" : "#3a3a3a" }}>
+                <span>{z.label}</span><span className="font-extrabold">{z.wert}</span>
+              </div>
+            ))}
+            <div className="mt-1.5 pt-2.5" style={{ borderTop: `1px solid ${c.dunkel ? "#5a5a5a" : "#e8e6e4"}` }}>
+              <p className="text-sm" style={{ color: c.dunkel ? "#e6e6e6" : "#3a3a3a" }}>{c.grossLabel}</p>
+              <p className="mt-0.5 text-[30px] sm:text-[34px] font-black leading-[1.1]" style={{ color: c.dunkel ? "#ffffff" : F.text }}>{c.gross}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      {r.balken.length > 0 && (
+        <div aria-hidden="true" className="mt-[18px] flex flex-col gap-3.5">
+          {r.balken.map((z) => (
+            <div key={z.label}>
+              <div className="flex justify-between gap-3 text-[15px] font-bold" style={{ color: F.text }}>
+                <span>{z.label}</span><span className="font-black whitespace-nowrap">{z.wert}</span>
+              </div>
+              <div className="mt-1.5 h-4 rounded-full" style={{ background: "#e8e6e4" }}>
+                <div className="h-4 rounded-full" style={{ width: `${Math.max(2, Math.min(100, z.anteil))}%`, background: z.akzent ? PINK : "#8a8a8a" }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      <p aria-live="polite" className="mt-[18px] px-[18px] py-4 rounded-[14px] text-base sm:text-[17px] leading-normal font-bold" style={{ background: F.hauch, border: `2px solid ${PINK}`, color: F.text }}>{r.satz}</p>
+    </Grafik>
+  );
+}
+
+// Selbsttest mit Ja und Nein. Bei Nein erscheint ein Hinweis, am Ende ein Ergebnis nach Zahl der Ja.
+function Selbstcheck({ b }) {
+  const [antworten, setAntworten] = useState({});
+  const beantwortet = Object.keys(antworten).length;
+  const punkte = Object.values(antworten).filter((x) => x === true).length;
+  const fertig = beantwortet === b.fragen.length;
+  const ergebnis = b.ergebnisse.reduce((e, x) => (punkte >= x.ab ? x : e), b.ergebnisse[0]);
+  const knopf = (aktiv, farbe) => (aktiv ? { background: farbe, color: "#ffffff", border: `1.5px solid ${farbe}` } : { background: "#ffffff", color: F.text, border: "1.5px solid #d6d3d0" });
+  return (
+    <Grafik b={b}>
+      <p className="mt-2.5 text-[15px] leading-normal" style={{ color: F.daempft }}><Text>{b.hinweis || "Klick bei jeder Frage auf Ja oder Nein."}</Text></p>
+      <ol className="mt-[18px] flex flex-col gap-2.5">
+        {b.fragen.map((f, i) => {
+          const a = antworten[i];
+          const setze = (w) => setAntworten((x) => ({ ...x, [i]: w }));
+          return (
+            <li key={i} className="flex flex-col gap-2.5 px-[18px] py-4 rounded-[14px] bg-white">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5">
+                <span id={`check-${b._nr}-${i}`} className="flex-[1_1_320px] text-[17px] font-extrabold leading-[1.35]" style={{ color: F.text }}>{i + 1}. {f.text}</span>
+                <span role="group" aria-labelledby={`check-${b._nr}-${i}`} className="inline-flex gap-2">
+                  <button type="button" aria-pressed={a === true} onClick={() => setze(true)} className="min-h-[44px] min-w-[64px] px-4 rounded-full text-[15px] font-extrabold" style={knopf(a === true, F.dunkel)}>Ja</button>
+                  <button type="button" aria-pressed={a === false} onClick={() => setze(false)} className="min-h-[44px] min-w-[64px] px-4 rounded-full text-[15px] font-extrabold" style={knopf(a === false, PINK)}>Nein</button>
+                </span>
+              </div>
+              {a === false && <p className="text-[15px] leading-[1.55]" style={{ color: F.daempft }}><Text>{f.tipp}</Text></p>}
+            </li>
+          );
+        })}
+      </ol>
+      <div aria-live="polite" className="mt-4 px-5 py-[18px] rounded-2xl" style={fertig ? { background: F.hauch, border: `2px solid ${PINK}` } : { background: "#ffffff", border: "2px solid #d6d3d0" }}>
+        <p className="text-sm font-bold" style={{ color: F.daempft }}>
+          {fertig ? `${punkte} von ${b.fragen.length} mit Ja beantwortet` : `${beantwortet} von ${b.fragen.length} Fragen beantwortet`}
+        </p>
+        <p className="mt-1 text-xl font-black leading-[1.3]" style={{ color: F.text }}>{fertig ? ergebnis.titel : "Dein Ergebnis erscheint, sobald alle Fragen beantwortet sind."}</p>
+        <p className="mt-1.5 text-base leading-[1.55]" style={{ color: "#3a3a3a" }}><Text>{fertig ? ergebnis.text : "Bei jedem Nein siehst du gleich, woran es liegen kann."}</Text></p>
+      </div>
+    </Grafik>
+  );
+}
+
 export const GRAFIK_ARTEN = {
   karten: Karten,
   balken: Balken,
@@ -779,6 +942,8 @@ export const GRAFIK_ARTEN = {
   brief: Brief,
   uebergang: Uebergang,
   vierfeld: Vierfeld,
+  rechner: Werberechner,
+  check: Selbstcheck,
 };
 
 // Diese Typen sind Abbildungen und bekommen eine Nummer

@@ -204,6 +204,14 @@ const beitrag = {
         {
           "typ": "absatz",
           "text": "Für die Unternehmensbewertung verweist die Roadmap von Follow me Steiermark auf die Erstberatung der Kammer der Steuerberater und Wirtschaftsprüfer und auf den Unternehmenswertrechner der WKO. Diese Fragen ersetzen das nicht. Sie halten fest, was in keiner Bewertung steht."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Die erste Frage der Checkliste beantwortest du nur zur Hälfte selbst, die andere Hälfte kennen deine Kunden und dein Team. Sobald die Übergabe bekannt ist, klären wir mit andi fragt. mit dir und der Nachfolge die richtigen Fragen und führen dann anonyme Interviews, ausgewertet von Menschen bei Rittler & Co. Ihr bekommt die Kaufgründe in den Worten eurer Kunden als Grundlage für eine Positionierung, auf der die Nachfolge aufbauen kann.",
+          "knopf": {
+            "text": "So läuft das Positionierungs-Interview",
+            "ziel": "/positionierung"
+          }
         }
       ]
     },

@@ -290,6 +290,14 @@ const beitrag = {
           ],
           "fazit": "Checklisten bringen dich nach rechts. Nach oben kommst du nur mit deinen Kunden.",
           "unterschrift": "Eigene Darstellung von andi fragt., keine Daten."
+        },
+        {
+          "typ": "hilfe",
+          "text": "Eine Botschaft, die trägt, braucht beides: Sie kommt von deinen Kunden und ist belegt. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinen Kunden, ausgewertet von Menschen bei Rittler & Co. Du bekommst Kaufgründe in den Worten deiner Kunden, damit deine Texte nicht mehr aus der Innensicht oder dem Durchschnitt entstehen.",
+          "knopf": {
+            "text": "So läuft das Kunden-Interview",
+            "ziel": "/kunden"
+          }
         }
       ]
     },
