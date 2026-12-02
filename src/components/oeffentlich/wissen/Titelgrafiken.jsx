@@ -932,7 +932,113 @@ function KiAustauschbar() {
   return <Rahmen breit={breit} schmal={schmal} label="Titelgrafik: Drei graue Felder untereinander, Mitbewerb A, B und C, alle mit demselben Satz: Qualität, Beratung, Erfahrung. Darunter ein pinkes Feld, du: Was deine Kunden erzählen." />;
 }
 
+function GoogleAdsKosten() {
+  const felder = [
+    { oben: "KLICKRATE", text: "gestiegen", art: "grau" },
+    { oben: "KLICKPREIS", text: "weitgehend stabil", art: "grau" },
+    { oben: "CONVERSION-RATE", text: "meist gesunken", art: "grau" },
+    { oben: "KOSTEN PRO VERKAUF", text: "plus 14 %", art: "pink" },
+  ];
+  const feld = (f, x, y, w, h, oben, gross, yo, yt) => (
+    <g key={f.oben}>
+      <rect x={x} y={y} width={w} height={h} rx="18" fill={f.art === "pink" ? PINK : "#4a4a4a"} />
+      <text x={x + 40} y={y + yo} fill={f.art === "pink" ? "#ffe3ea" : "#b3b3b3"} fontSize={oben} fontWeight="700" letterSpacing="3">{f.oben}</text>
+      <text x={x + 40} y={y + yt} fill="#ffffff" fontSize={gross} fontWeight={f.art === "pink" ? 900 : 800}>{f.text}</text>
+    </g>
+  );
+  const breit = (
+    <>
+      <Kopftext oben="GOOGLE ADS KOSTEN" z1="Werbung teurer?" z3="Schau, was nach" z4="dem Klick kommt." unter="Klickpreis oder Botschaft: die Fragen der Führung." />
+      {felder.map((f, i) => feld(f, 900, 180 + i * 112, 580, 90, 16, 28, 34, 72))}
+    </>
+  );
+  const schmal = (
+    <>
+      <Kopftext schmal oben="GOOGLE ADS KOSTEN" z1="Werbung teurer?" z3="Schau, was nach" z4="dem Klick kommt." />
+      {felder.map((f, i) => feld(f, 48, 440 + i * 104, 704, 92, 24, 34, 34, 76))}
+    </>
+  );
+  return <Rahmen breit={breit} schmal={schmal} label="Titelgrafik: Vier Felder untereinander. Klickrate: gestiegen. Klickpreis: weitgehend stabil. Conversion-Rate: meist gesunken. Kosten pro Verkauf, pink hervorgehoben: plus 14 %." />;
+}
+
+function Streuverluste() {
+  const streuBreit = [[1268, 200], [1330, 262], [1402, 196], [1470, 248], [1296, 330], [1372, 352], [1446, 318], [1504, 372], [1258, 392], [1418, 404], [1340, 214], [1490, 196]];
+  const buendelBreit = [[1384, 520], [1412, 500], [1404, 546], [1360, 548], [1432, 528], [1376, 494], [1394, 572]];
+  const streuSchmal = [[430, 470], [500, 520], [578, 462], [660, 500], [736, 470], [458, 590], [540, 612], [620, 570], [702, 622], [736, 560], [600, 650], [470, 650]];
+  const buendelSchmal = [[592, 762], [624, 740], [616, 790], [566, 792], [648, 770], [584, 732], [604, 818]];
+  const punkte = (liste, farbe, r) => liste.map(([x, y], i) => <circle key={farbe + i} cx={x} cy={y} r={r} fill={farbe} />);
+  const breit = (
+    <>
+      <Kopftext oben="STREUVERLUSTE" z1="Unklar gesagt?" z3="Dann streut" z4="die Plattform." unter="Wie Google und Meta deine Zielgruppe wählen." />
+      <text x="900" y="204" fill="#b3b3b3" fontSize="16" fontWeight="700" letterSpacing="3">UNKLARE BOTSCHAFT</text>
+      <rect x="900" y="224" width="320" height="96" rx="18" fill="#4a4a4a" />
+      <text x="932" y="282" fill="#ffffff" fontSize="26" fontWeight="800">Für alle Branchen</text>
+      <path d="M1226 272 h22" stroke="#8a8a8a" strokeWidth="3" strokeLinecap="round" />
+      {punkte(streuBreit, "#8a8a8a", 9)}
+      <text x="900" y="444" fill="#ff8fa8" fontSize="16" fontWeight="700" letterSpacing="3">KLARE BOTSCHAFT</text>
+      <rect x="900" y="464" width="320" height="124" rx="18" fill={PINK} />
+      <text x="932" y="516" fill="#ffffff" fontSize="26" fontWeight="900">Prüfanlagen für</text>
+      <text x="932" y="554" fill="#ffffff" fontSize="26" fontWeight="900">Zulieferer</text>
+      <path d="M1226 526 h80" stroke={PINK} strokeWidth="3" strokeLinecap="round" />
+      <circle cx="1396" cy="532" r="74" fill="none" stroke="#ffffff" strokeWidth="3" />
+      {punkte(buendelBreit, PINK, 9)}
+    </>
+  );
+  const schmal = (
+    <>
+      <Kopftext schmal oben="STREUVERLUSTE" z1="Unklar gesagt?" z3="Dann streut" z4="die Plattform." />
+      <text x="48" y="464" fill="#b3b3b3" fontSize="24" fontWeight="700" letterSpacing="2">UNKLAR</text>
+      <rect x="48" y="484" width="340" height="110" rx="18" fill="#4a4a4a" />
+      <text x="76" y="550" fill="#ffffff" fontSize="30" fontWeight="800">Für alle Branchen</text>
+      {punkte(streuSchmal, "#8a8a8a", 11)}
+      <text x="48" y="694" fill="#ff8fa8" fontSize="24" fontWeight="700" letterSpacing="2">KLAR</text>
+      <rect x="48" y="714" width="340" height="132" rx="18" fill={PINK} />
+      <text x="76" y="768" fill="#ffffff" fontSize="30" fontWeight="900">Prüfanlagen für</text>
+      <text x="76" y="810" fill="#ffffff" fontSize="30" fontWeight="900">Zulieferer</text>
+      <circle cx="606" cy="776" r="80" fill="none" stroke="#ffffff" strokeWidth="3" />
+      {punkte(buendelSchmal, PINK, 11)}
+    </>
+  );
+  return <Rahmen breit={breit} schmal={schmal} label="Titelgrafik: Oben ein graues Feld mit dem Satz Für alle Branchen, daneben weit verstreute graue Punkte. Unten ein pinkes Feld mit dem Satz Prüfanlagen für Zulieferer, daneben eng gebündelte pinke Punkte in einem Kreis." />;
+}
+
+function Rabattaktion() {
+  const breit = (
+    <>
+      <Kopftext oben="RABATTAKTION" z1="20 % Rabatt?" z3="Rechne zuerst," z4="was dir bleibt." unter="Wann sich Rabatte lohnen und was mehr wirkt." />
+      <text x="900" y="200" fill="#b3b3b3" fontSize="16" fontWeight="700" letterSpacing="3">BEISPIELRECHNUNG</text>
+      <text x="900" y="238" fill="#d6d3d0" fontSize="24" fontWeight="600">Angenommen: 35 % Deckungsbeitrag, 8 % Werbung</text>
+      <text x="900" y="300" fill="#ffffff" fontSize="24" fontWeight="700">Ohne Rabatt</text>
+      <rect x="900" y="318" width="150" height="60" rx="14" fill="#8a8a8a" />
+      <text x="1072" y="360" fill="#ffffff" fontSize="30" fontWeight="800">100 Stück</text>
+      <text x="900" y="436" fill="#ffffff" fontSize="24" fontWeight="700">Mit 20 % Rabatt</text>
+      <rect x="900" y="454" width="580" height="60" rx="14" fill={PINK} />
+      <text x="930" y="496" fill="#ffffff" fontSize="30" fontWeight="900">386 Stück</text>
+      <text x="900" y="572" fill="#ffffff" fontSize="26" fontWeight="800">Fast viermal so viel verkaufen,</text>
+      <text x="900" y="608" fill="#b3b3b3" fontSize="22" fontWeight="600">damit dir gleich viel bleibt.</text>
+    </>
+  );
+  const schmal = (
+    <>
+      <Kopftext schmal oben="RABATTAKTION" z1="20 % Rabatt?" z3="Rechne zuerst," z4="was dir bleibt." />
+      <text x="48" y="470" fill="#b3b3b3" fontSize="24" fontWeight="700" letterSpacing="3">BEISPIELRECHNUNG</text>
+      <text x="48" y="510" fill="#d6d3d0" fontSize="26" fontWeight="600">Angenommen: 35 % Deckungsbeitrag, 8 % Werbung</text>
+      <text x="48" y="568" fill="#ffffff" fontSize="28" fontWeight="700">Ohne Rabatt</text>
+      <rect x="48" y="586" width="182" height="64" rx="14" fill="#8a8a8a" />
+      <text x="252" y="630" fill="#ffffff" fontSize="32" fontWeight="800">100 Stück</text>
+      <text x="48" y="704" fill="#ffffff" fontSize="28" fontWeight="700">Mit 20 % Rabatt</text>
+      <rect x="48" y="722" width="704" height="64" rx="14" fill={PINK} />
+      <text x="80" y="766" fill="#ffffff" fontSize="32" fontWeight="900">386 Stück</text>
+      <text x="48" y="838" fill="#ffffff" fontSize="28" fontWeight="800">Fast viermal so viel verkaufen.</text>
+    </>
+  );
+  return <Rahmen breit={breit} schmal={schmal} label="Titelgrafik: Beispielrechnung mit angenommenen Werten, 35 % Deckungsbeitrag und 8 % Werbekosten pro Verkauf. Ohne Rabatt ein kurzer grauer Balken mit 100 Stück, mit 20 % Rabatt ein langer pinker Balken mit 386 Stück, die du für gleich viel Ertrag verkaufen musst." />;
+}
+
 export const TITELGRAFIKEN = {
+  "rabattaktion-lohnt-sich": Rabattaktion,
+  "streuverluste-werbung": Streuverluste,
+  "google-ads-kosten": GoogleAdsKosten,
   "ki-texte-klingen-gleich": KiAustauschbar,
   "ki-texte-ueberpruefen": KiTexte,
   "marketing-mit-ki-selbst-machen": MarketingKi,

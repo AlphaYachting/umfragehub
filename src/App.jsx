@@ -57,6 +57,9 @@ const WissenMitarbeiterNachBetriebsuebernahme = lazy(() => import('@/pages/wisse
 const WissenBetriebsuebernahmeErste100Tage = lazy(() => import('@/pages/wissen/beitrag/WissenBetriebsuebernahmeErste100Tage'));
 const WissenBetriebsuebergabeVorbereiten = lazy(() => import('@/pages/wissen/beitrag/WissenBetriebsuebergabeVorbereiten'));
 const WissenGesellschafterUneinigMarketing = lazy(() => import('@/pages/wissen/beitrag/WissenGesellschafterUneinigMarketing'));
+const WissenRabattaktion = lazy(() => import('@/pages/wissen/beitrag/WissenRabattaktion'));
+const WissenStreuverlusteWerbung = lazy(() => import('@/pages/wissen/beitrag/WissenStreuverlusteWerbung'));
+const WissenGoogleAdsKosten = lazy(() => import('@/pages/wissen/beitrag/WissenGoogleAdsKosten'));
 const WissenKiTexteKlingenGleich = lazy(() => import('@/pages/wissen/beitrag/WissenKiTexteKlingenGleich'));
 const WissenKiTexteUeberpruefen = lazy(() => import('@/pages/wissen/beitrag/WissenKiTexteUeberpruefen'));
 const WissenMarketingMitKiSelbstMachen = lazy(() => import('@/pages/wissen/beitrag/WissenMarketingMitKiSelbstMachen'));
@@ -139,6 +142,9 @@ const AuthenticatedApp = () => {
       <Route path="/wissen/marketing-mit-ki-selbst-machen" element={<WissenMarketingMitKiSelbstMachen />} />
       <Route path="/wissen/ki-texte-ueberpruefen" element={<WissenKiTexteUeberpruefen />} />
       <Route path="/wissen/ki-texte-klingen-gleich" element={<WissenKiTexteKlingenGleich />} />
+      <Route path="/wissen/google-ads-kosten" element={<WissenGoogleAdsKosten />} />
+      <Route path="/wissen/streuverluste-werbung" element={<WissenStreuverlusteWerbung />} />
+      <Route path="/wissen/rabattaktion-lohnt-sich" element={<WissenRabattaktion />} />
       <Route path="/wissen/*" element={<NichtGefunden />} />
       <Route path="/i/:linkToken" element={<Interview />} />
       {/* Öffentlich mit Passwort: Kunden-Cockpit des Auftraggebers */}

@@ -33,6 +33,9 @@ import kiEinfuehrenMitarbeiter from "./kiEinfuehrenMitarbeiter";
 import marketingMitKiSelbstMachen from "./marketingMitKiSelbstMachen";
 import kiTexteUeberpruefen from "./kiTexteUeberpruefen";
 import kiTexteKlingenGleich from "./kiTexteKlingenGleich";
+import googleAdsKosten from "./googleAdsKosten";
+import streuverlusteWerbung from "./streuverlusteWerbung";
+import rabattaktion from "./rabattaktion";
 export const BEITRAEGE = [
   mitarbeiterbefragungErgebnisse,
   warumKuendigenGuteMitarbeiter,
@@ -56,6 +59,9 @@ export const BEITRAEGE = [
   marketingMitKiSelbstMachen,
   kiTexteUeberpruefen,
   kiTexteKlingenGleich,
+  googleAdsKosten,
+  streuverlusteWerbung,
+  rabattaktion,
 ];
 
 export const MODUL_NAMEN = { team: "Team", positionierung: "Positionierung", kunden: "Kunden", vertrieb: "Vertrieb" };
