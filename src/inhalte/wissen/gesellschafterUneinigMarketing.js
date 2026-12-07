@@ -214,7 +214,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Eine solche Grundlage können die Antworten eurer Kunden und eures Teams sein. Mit andi fragt. klären wir zuerst mit euch die richtigen Fragen, sodass die Annahmen jedes Gesellschafters geprüft werden, und führen dann anonyme Interviews. Menschen bei Rittler & Co werten aus. Ihr redet danach über dieselben Antworten statt über Meinungen und habt die Basis für eine Positionierung, die alle mittragen können.",
           "knopf": {
-            "text": "So läuft das Positionierungs-Interview",
+            "text": "So läuft die Markenpositionierung mit Interviews",
             "ziel": "/positionierung"
           }
         }
@@ -325,7 +325,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie die Positionierung abläuft, steht auf der Seite [Positionierung aus dem Unternehmen heraus](/positionierung). Wenn der Konflikt zwischen den Generationen liegt, hilft der Beitrag [Generationenwechsel und Marke](/wissen/generationenwechsel-familienunternehmen-marke)."
+          "text": "Wie die Positionierung abläuft, steht auf der Seite [Positionierung mit Interviews schärfen](/positionierung). Wenn der Konflikt zwischen den Generationen liegt, hilft der Beitrag [Generationenwechsel und Marke](/wissen/generationenwechsel-familienunternehmen-marke)."
         }
       ]
     }

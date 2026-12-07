@@ -406,7 +406,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Dein Werbekonto zeigt dir Klicks und Kosten. Warum Besucher nicht anfragen und warum Anfragen nicht zu Aufträgen werden, wissen deine Kunden und dein Verkauf. Genau das holen wir mit andi fragt. in anonymen Interviews ein und machen daraus einen Kaufgrund, den Anzeige, Website und Verkauf gemeinsam erzählen. Trag deine Werte heute in den Rechner ein und nach der neuen Botschaft noch einmal. Dann siehst du, was sich bewegt hat.",
           "knopf": {
-            "text": "So läuft das Positionierungs-Interview",
+            "text": "So läuft die Markenpositionierung mit Interviews",
             "ziel": "/positionierung"
           }
         }
@@ -517,7 +517,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie das Positionierungs-Interview abläuft, steht auf der Seite [Positionierung aus dem Unternehmen heraus](/positionierung). Wie die Plattformen entscheiden, wem sie deine Anzeige zeigen, liest du im Beitrag [Streuverluste in der Werbung](/wissen/streuverluste-werbung)."
+          "text": "Wie das Positionierungs-Interview abläuft, steht auf der Seite [Markenpositionierung aus Kundensicht schärfen](/positionierung). Wie die Plattformen entscheiden, wem sie deine Anzeige zeigen, liest du im Beitrag [Streuverluste in der Werbung](/wissen/streuverluste-werbung). Wie wir prüfen, wo dein Werbegeld versickert, steht auf der Seite zur [unabhängigen Marketingprüfung](/marketing-pruefen)."
         },
         {
           "typ": "karten",
@@ -630,7 +630,7 @@ const beitrag = {
   "abschlussTitel": "Warum kaufen deine Kunden wirklich bei dir?",
   "passend": [
     "alleinstellungsmerkmal-finden",
-    "abschlussquote-erhoehen",
+    "rabattaktion-lohnt-sich",
     "streuverluste-werbung"
   ]
 };

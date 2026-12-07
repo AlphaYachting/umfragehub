@@ -310,7 +310,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Ob die Bleibenden den Abbau als fair erleben und wissen, wie es weitergeht, hörst du im Gang selten. Mit andi fragt. klären wir einige Wochen danach zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinem Team, ausgewertet von Menschen bei Rittler & Co. Du erfährst ohne Namen, wo Vertrauen oder Klarheit fehlen, und kannst nachsteuern, solange gute Leute noch da sind.",
           "knopf": {
-            "text": "So läuft das Team-Interview",
+            "text": "So läuft die Mitarbeiterbefragung als Interview",
             "ziel": "/team"
           }
         }
@@ -432,7 +432,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie das Team-Interview abläuft, steht auf der Seite [Team-Interview mit andi fragt.](/team)."
+          "text": "Wie das Team-Interview abläuft, steht auf der Seite [anonyme Mitarbeiterbefragung als Interview](/team)."
         },
         {
           "typ": "karten",

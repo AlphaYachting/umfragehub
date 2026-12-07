@@ -261,7 +261,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Der Rechner zeigt, was ein Rabatt kostet. Ob du ihn brauchst, hängt davon ab, warum deine Kunden bei dir kaufen und bei welchen der Preis wirklich entscheidet. Das fragen wir mit andi fragt. in anonymen Interviews bei Kunden und Vertrieb. Danach siehst du, wo ein Rabatt Kunden bringt und wo ein guter Grund mehr trägt.",
           "knopf": {
-            "text": "So läuft das Vertriebs-Interview",
+            "text": "So findest du, wo Abschlüsse hängen",
             "ziel": "/vertrieb"
           }
         }
@@ -379,7 +379,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Werbung mit diesem Grund spricht Kunden an, denen genau das wichtig ist, und sie hört nicht am Sonntag auf. Was eine klarere Botschaft für deine Werbekosten bedeutet, zeigt der Beitrag [Google Ads Kosten](/wissen/google-ads-kosten)."
+          "text": "Werbung mit diesem Grund spricht Kunden an, denen genau das wichtig ist, und sie hört nicht am Sonntag auf. Was eine klarere Botschaft für deine Werbekosten bedeutet, zeigt der Beitrag [Google Ads Kosten](/wissen/google-ads-kosten). Und wenn du die Preise anheben musst: Wie du das begründest, steht im Beitrag [Preiserhöhung Kunden mitteilen](/wissen/preiserhoehung-kunden-mitteilen)."
         },
         {
           "typ": "aufbau",
@@ -499,7 +499,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie das abläuft, steht auf der Seite [Vertriebs-Interview mit andi fragt.](/vertrieb). Wenn du zuerst deine Kunden fragen willst, passt das [Kunden-Interview](/kunden)."
+          "text": "Wie das abläuft, steht auf der Seite [Vertrieb verbessern: wo Abschlüsse hängen](/vertrieb). Wenn du zuerst deine Kunden fragen willst, passt das [Kunden-Interview zur Kundenbindung](/kunden). Wie wir dein Marketing als unabhängige Stelle prüfen, steht auf der Seite [Marketing unabhängig prüfen](/marketing-pruefen)."
         },
         {
           "typ": "karten",
@@ -545,7 +545,7 @@ const beitrag = {
     },
     {
       "q": "Wie werbe ich, ohne mit dem Preis zu werben?",
-      "a": "Mit einem Grund, den der Mitbewerb so nicht hat, in den Worten deiner Kunden. Mehr dazu im Beitrag [Alleinstellungsmerkmal finden](/wissen/alleinstellungsmerkmal-finden)."
+      "a": "Mit einem Grund, den der Mitbewerb so nicht hat, in den Worten deiner Kunden. Mehr dazu im Beitrag Alleinstellungsmerkmal finden."
     },
     {
       "q": "Was kostet ein Vertriebs-Interview mit andi fragt.?",
@@ -609,7 +609,7 @@ const beitrag = {
   "passend": [
     "alleinstellungsmerkmal-finden",
     "google-ads-kosten",
-    "abschlussquote-erhoehen"
+    "preiserhoehung-kunden-mitteilen"
   ]
 };
 

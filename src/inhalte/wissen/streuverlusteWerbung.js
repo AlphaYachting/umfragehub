@@ -370,7 +370,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Hinter jedem Nein steckt eine Frage, die deine Kunden beantworten können: wofür sie dich holen, was sie zweifeln ließ und womit sie dich vergleichen. Mit andi fragt. stellen wir genau diese Fragen in anonymen Interviews, getrennt nach Kundengruppen. Du bekommst die Kaufgründe und die Sätze für Startseite, Zielseiten und Anzeigen, mit denen deine Agentur oder dein Team die Signale schärft.",
           "knopf": {
-            "text": "So läuft das Kunden-Interview",
+            "text": "So läuft das Interview zur Kundenzufriedenheit",
             "ziel": "/kunden"
           }
         }
@@ -461,7 +461,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie das Kunden-Interview abläuft, steht auf der Seite [Kunden-Interview mit andi fragt.](/kunden). Warum Werbung teurer wird, steht im Beitrag [zu den Kosten von Google Ads](/wissen/google-ads-kosten). Für Stellenanzeigen fragen wir statt der Kunden dein Team, mit dem [Team-Interview](/team)."
+          "text": "Wie das Kunden-Interview abläuft, steht auf der Seite [Kundenzufriedenheit und Kaufgründe erfahren](/kunden). Warum Werbung teurer wird, steht im Beitrag [zu den Kosten von Google Ads](/wissen/google-ads-kosten). Für Stellenanzeigen fragen wir statt der Kunden dein Team, mit einer [Mitarbeiterbefragung als Interview](/team). Was eine unabhängige Prüfung deines Marketings umfasst, steht auf der Seite [Marketing prüfen lassen](/marketing-pruefen)."
         },
         {
           "typ": "karten",
@@ -615,8 +615,8 @@ const beitrag = {
   "abschlussTitel": "Warum kaufen deine Kunden wirklich bei dir?",
   "passend": [
     "google-ads-kosten",
-    "alleinstellungsmerkmal-finden",
-    "abschlussquote-erhoehen"
+    "rabattaktion-lohnt-sich",
+    "alleinstellungsmerkmal-finden"
   ]
 };
 

@@ -145,7 +145,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Für die zweite Phase brauchst du Antworten, die Team und Kunden der neuen Führung selten offen geben. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinem Team und deinen Kunden. Menschen bei Rittler & Co werten aus. So hast du vor der dritten Phase ein ehrliches Bild, nicht nur Eindrücke aus Einzelgesprächen, und entscheidest über Marke, Website und Vertrieb auf fester Grundlage.",
           "knopf": {
-            "text": "So läuft das Team-Interview",
+            "text": "So läuft die Mitarbeiterbefragung als Interview",
             "ziel": "/team"
           }
         },
@@ -277,7 +277,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Mehr dazu auf den Seiten zum [Team-Interview](/team) und zum [Kunden-Interview](/kunden). Wie du das übernommene Marketing prüfst, beschreibt der Beitrag [Marketing in der Unternehmensnachfolge](/wissen/unternehmensnachfolge-marketing)."
+          "text": "Mehr dazu auf den Seiten zur [Mitarbeiterbefragung als Interview](/team) und zur [Kundenzufriedenheit](/kunden). Wie du das übernommene Marketing prüfst, beschreibt der Beitrag [Marketing in der Unternehmensnachfolge](/wissen/unternehmensnachfolge-marketing)."
         }
       ]
     }

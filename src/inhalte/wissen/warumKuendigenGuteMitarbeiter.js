@@ -185,7 +185,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Den echten Grund erfährst du oft erst, wenn jemand schon weg ist, und selbst dann nicht immer. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinem Team, solange alle noch da sind. Menschen bei Rittler & Co werten aus, du siehst keine Namen. Du erfährst, was gute Leute hält und was sie bremst, und hast Zeit, etwas zu ändern.",
           "knopf": {
-            "text": "So läuft das Team-Interview",
+            "text": "So läuft die Mitarbeiterbefragung als Interview",
             "ziel": "/team"
           }
         }
@@ -501,7 +501,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Alles zum Ablauf steht auf der Seite zum [anonymen Team-Interview](/team). Wie aus denselben Antworten deine Arbeitgebermarke entsteht, zeigt der Leitartikel [wie aus Mitarbeiterstimmen Marketing wird](/wissen/mitarbeiterbefragung-ergebnisse)."
+          "text": "Alles zum Ablauf steht auf der Seite zur [anonymen Mitarbeiterbefragung als Interview](/team). Wie aus denselben Antworten deine Arbeitgebermarke entsteht, zeigt der Leitartikel [wie aus Mitarbeiterstimmen Marketing wird](/wissen/mitarbeiterbefragung-ergebnisse)."
         }
       ]
     }
@@ -574,9 +574,9 @@ const beitrag = {
   "seitenleisteFrage": "Weißt du, was dein Team hält?",
   "abschlussTitel": "Was hält deine besten Leute?",
   "passend": [
-    "alleinstellungsmerkmal-finden",
+    "mitarbeiter-halten-ohne-gehaltserhoehung",
     "mitarbeiterbefragung-ergebnisse",
-    "warum-kaufen-kunden-bei-der-konkurrenz"
+    "personalabbau-mitarbeiter-halten"
   ],
   "titelgrafik": true
 };

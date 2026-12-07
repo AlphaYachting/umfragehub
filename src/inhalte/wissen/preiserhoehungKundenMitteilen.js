@@ -121,7 +121,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Die Frage ist deshalb oft nicht, ob du die Preise erhöhst, sondern wie. Und da entscheidet weniger die Zahl als das, was dein Kunde in ihr sieht."
+          "text": "Die Frage ist deshalb oft nicht, ob du die Preise erhöhst, sondern wie. Und da entscheidet weniger die Zahl als das, was dein Kunde in ihr sieht. Der umgekehrte Weg, Kunden mit Rabatten zu halten, kostet oft mehr, als er bringt. Das zeigt der Beitrag [Rabattaktion: Lohnt sie sich?](/wissen/rabattaktion-lohnt-sich)."
         }
       ]
     },
@@ -315,7 +315,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Die vier Fragen oben beantworten Kunden ehrlicher, wenn ihre Antwort nicht eins zu eins bei dir landet und gerade keine Erhöhung im Raum steht. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinen Kunden, ausgewertet von Menschen bei Rittler & Co. Du weißt danach, was welche Kundengruppe an dir hat, und begründest die Erhöhung mit genau dem.",
           "knopf": {
-            "text": "So läuft das Kunden-Interview",
+            "text": "So läuft das Interview zur Kundenzufriedenheit",
             "ziel": "/kunden"
           }
         }
@@ -405,7 +405,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie das Kunden-Interview abläuft, steht auf der Seite [Kunden-Interview mit andi fragt.](/kunden). Warum Kunden still gehen, zeigt der Beitrag [Warum kaufen Kunden bei der Konkurrenz?](/wissen/warum-kaufen-kunden-bei-der-konkurrenz), woran Angebote scheitern, der Beitrag [Abschlussquote erhöhen](/wissen/abschlussquote-erhoehen)."
+          "text": "Wie das Kunden-Interview abläuft, steht auf der Seite [Kundenbefragung als Interview](/kunden). Warum Kunden still gehen, zeigt der Beitrag [Warum kaufen Kunden bei der Konkurrenz?](/wissen/warum-kaufen-kunden-bei-der-konkurrenz), woran Angebote scheitern, der Beitrag [Abschlussquote erhöhen](/wissen/abschlussquote-erhoehen)."
         },
         {
           "typ": "karten",
@@ -559,7 +559,7 @@ const beitrag = {
   "seitenleisteFrage": "Wofür zahlen deine Kunden wirklich?",
   "abschlussTitel": "Wofür zahlen deine Kunden wirklich?",
   "passend": [
-    "warum-kaufen-kunden-bei-der-konkurrenz",
+    "rabattaktion-lohnt-sich",
     "abschlussquote-erhoehen",
     "vertrieb-ankurbeln"
   ]

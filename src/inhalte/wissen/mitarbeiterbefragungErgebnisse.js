@@ -61,7 +61,7 @@ const beitrag = {
       "bloecke": [
         {
           "typ": "absatz",
-          "text": "Die meisten Unternehmen starten eine Mitarbeiterbefragung mit guter Absicht. Ein paar Wochen später liegt ein Bericht mit Balken und Prozentwerten auf dem Tisch, und dann passiert wenig. Die Gründe sind fast immer dieselben."
+          "text": "Die meisten Unternehmen starten eine Mitarbeiterbefragung mit guter Absicht. Ein paar Wochen später liegt ein Bericht mit Balken und Prozentwerten auf dem Tisch, und dann passiert wenig. Oft zeigt sich erst, wenn gute Leute kündigen, was in den Antworten gestanden hätte (mehr dazu im Beitrag [Warum kündigen gute Mitarbeiter?](/wissen/warum-kuendigen-gute-mitarbeiter)). Die Gründe für die Schublade sind fast immer dieselben."
         },
         {
           "typ": "begriff",
@@ -190,7 +190,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Zwei Dinge schafft man im eigenen Haus schwer: Fragen, die genau deine Entscheidung treffen, und Antworten, bei denen sich niemand beobachtet fühlt. Mit andi fragt. klären wir zuerst mit dir, was du wissen musst, und führen dann anonyme Interviews mit deinem Team, ausgewertet von Menschen bei Rittler & Co. Du bekommst wenige Maßnahmen statt vieler Balken und aus denselben Antworten Sätze für deine Arbeitgebermarke.",
           "knopf": {
-            "text": "So läuft das Team-Interview",
+            "text": "So läuft die Mitarbeiterbefragung als Interview",
             "ziel": "/team"
           }
         }
@@ -376,7 +376,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Mehr dazu auf den Seiten zur [Mitarbeiterbefragung als Team-Interview](/team) und zur [Positionierung aus dem Unternehmen heraus](/positionierung)."
+          "text": "Mehr dazu auf den Seiten zur [Mitarbeiterbefragung als Team-Interview](/team) und zur [Markenpositionierung aus dem Unternehmen](/positionierung)."
         }
       ]
     },
@@ -436,7 +436,7 @@ const beitrag = {
   "passend": [
     "warum-kuendigen-gute-mitarbeiter",
     "alleinstellungsmerkmal-finden",
-    "warum-kaufen-kunden-bei-der-konkurrenz"
+    "ki-einfuehren-mitarbeiter"
   ],
   "titelgrafik": true
 };

@@ -252,7 +252,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Dazu kommt der Wettbewerb vor der Haustür. In der Steiermark sind laut Wirtschaftskammer 99,8 % der Unternehmen der gewerblichen Wirtschaft KMU, rund 84.600 Betriebe (Stand Dezember 2025). Viele bieten Ähnliches in derselben Region an. Wer sich nicht klar unterscheidet, wird über den Preis verglichen."
+          "text": "Dazu kommt der Wettbewerb vor der Haustür. In der Steiermark sind laut Wirtschaftskammer 99,8 % der Unternehmen der gewerblichen Wirtschaft KMU, rund 84.600 Betriebe (Stand Dezember 2025). Viele bieten Ähnliches in derselben Region an. Wer sich nicht klar unterscheidet, wird über den Preis verglichen. Wer sich dann nur mit mehr Werbung abheben will, zahlt oft mehr für dieselben Kunden. Mehr dazu im Beitrag [Google Ads Kosten steigen](/wissen/google-ads-kosten)."
         },
         {
           "typ": "absatz",
@@ -262,7 +262,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Was Kunden an dir schätzen, ist für dich oft so selbstverständlich, dass du es nicht mehr siehst. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen, dann antworten Stammkunden und Team in anonymen Interviews, und Menschen bei Rittler & Co werten aus. Du bekommst die Gründe, warum Kunden bei dir kaufen, in ihren eigenen Worten: einfach und konkret genug für Website, Angebot und Verkaufsgespräch.",
           "knopf": {
-            "text": "So läuft das Positionierungs-Interview",
+            "text": "So läuft die Markenpositionierung mit Interviews",
             "ziel": "/positionierung"
           }
         }
@@ -398,7 +398,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie die Positionierung mit andi fragt. abläuft, steht auf der Seite [Positionierung aus dem Unternehmen heraus](/positionierung). Wenn du zuerst nur deine Kunden fragen willst, passt das [Kunden-Interview](/kunden)."
+          "text": "Wie die Positionierung mit andi fragt. abläuft, steht auf der Seite [Markenpositionierung aus dem Unternehmen](/positionierung). Wenn du zuerst nur deine Kunden fragen willst, passt das [Kunden-Interview zur Kundenzufriedenheit](/kunden)."
         }
       ]
     }

@@ -285,7 +285,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Wenn du für die Konsultation wissen willst, was deine Leute zu Zielen und Maßnahmen sagen, hilft eine Stelle außerhalb der Hierarchie. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinem Team. Menschen bei Rittler & Co werten aus, kleine Gruppen und Freitexte fassen wir zusammen. Du bekommst einen Befund zum Besprechen, als Ergänzung zur Evaluierung psychischer Belastungen, nicht als Ersatz.",
           "knopf": {
-            "text": "So läuft das Team-Interview",
+            "text": "So läuft die Mitarbeiterbefragung als Interview",
             "ziel": "/team"
           }
         }
@@ -405,7 +405,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie das Team-Interview abläuft, steht auf der Seite [Mitarbeiterbefragung mit andi fragt.](/team). Wenn du auch nach ISO 9001 zertifiziert bist, lies den Beitrag [Mitarbeiterbefragung für ISO 9001](/wissen/mitarbeiterbefragung-iso-9001)."
+          "text": "Wie das Team-Interview abläuft, steht auf der Seite [Mitarbeiterbefragung als Team-Interview](/team). Wenn du auch nach ISO 9001 zertifiziert bist, lies den Beitrag [Mitarbeiterbefragung für ISO 9001](/wissen/mitarbeiterbefragung-iso-9001)."
         },
         {
           "typ": "karten",

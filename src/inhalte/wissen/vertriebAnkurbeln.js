@@ -261,7 +261,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Ob ein Kunde aus Bedarf bestellt oder nur auf Vorrat kauft, kann dein Vertrieb oft nur vermuten. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinen Verkäufern und deinen Kunden, ausgewertet von Menschen bei Rittler & Co. Du siehst, welche Kundengruppen aus Bedarf kaufen und welche abwarten, und planst Zeit und Kapazität dort, wo der Bedarf bleibt.",
           "knopf": {
-            "text": "So läuft das Vertriebs-Interview",
+            "text": "So findest du, wo Abschlüsse hängen",
             "ziel": "/vertrieb"
           }
         }
@@ -417,7 +417,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie das Vertriebs-Interview abläuft, steht auf der Seite [Vertriebs-Interview mit andi fragt.](/vertrieb). Wenn du vor allem deine Kunden fragen willst, passt das [Kunden-Interview](/kunden)."
+          "text": "Wie das Vertriebs-Interview abläuft, steht auf der Seite [Vertriebs-Interview: wo Aufträge hängen bleiben](/vertrieb). Wenn du vor allem deine Kunden fragen willst, passt das [Kunden-Interview zur Kundenzufriedenheit](/kunden)."
         },
         {
           "typ": "karten",

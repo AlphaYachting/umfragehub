@@ -362,7 +362,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Den Kaufgrund bestätigt dir keine Checkliste, nur deine Kunden und die Leute, die täglich mit ihnen arbeiten. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit Kunden und Team, ausgewertet von Menschen bei Rittler & Co. Du weißt danach, was Kunden an dir schätzen und in welchen Worten sie es sagen, und erkennst vor der Freigabe, ob ein Text an ihnen vorbeigeht.",
           "knopf": {
-            "text": "So läuft das Positionierungs-Interview",
+            "text": "So läuft die Markenpositionierung mit Interviews",
             "ziel": "/positionierung"
           }
         },
@@ -480,7 +480,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie das abläuft, steht auf der Seite [Positionierung aus dem Unternehmen heraus](/positionierung). Wenn du nur deine Kunden fragen willst, passt das [Kunden-Interview](/kunden). Wie du Marketing mit KI im Betrieb aufstellst, zeigt der Beitrag [Marketing mit KI selbst machen](/wissen/marketing-mit-ki-selbst-machen)."
+          "text": "Wie das abläuft, steht auf der Seite [Markenpositionierung aus dem Unternehmen](/positionierung). Wenn du nur deine Kunden fragen willst, passt das [Kunden-Interview zu Kundenzufriedenheit und Kaufgründen](/kunden). Wie du Marketing mit KI im Betrieb aufstellst, zeigt der Beitrag [Marketing mit KI selbst machen](/wissen/marketing-mit-ki-selbst-machen). Wie wir dein Marketing als unabhängige Stelle prüfen, ohne selbst umzusetzen, steht auf der Seite [Marketing unabhängig prüfen](/marketing-pruefen)."
         },
         {
           "typ": "karten",

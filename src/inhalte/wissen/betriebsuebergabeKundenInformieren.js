@@ -279,7 +279,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Ob ein Kunde nach der Übergabe bleibt oder leise weniger bestellt, erfährst du beim Antrittsbesuch selten. Mit andi fragt. klären wir zuerst mit euch die richtigen Fragen und führen dann anonyme Interviews mit euren Kunden, ausgewertet von Menschen bei Rittler & Co. Du erfährst früh, wo Kunden unsicher sind und was sie von der Nachfolge brauchen, um zu bleiben.",
           "knopf": {
-            "text": "So läuft das Kunden-Interview",
+            "text": "So läuft das Interview zur Kundenzufriedenheit",
             "ziel": "/kunden"
           }
         },
@@ -355,7 +355,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Den genauen Ablauf zeigt die Seite zum [Kunden-Interview](/kunden). Warum auch zufriedene Kunden gehen, beschreibt der Beitrag [Warum kaufen Kunden bei der Konkurrenz?](/wissen/warum-kaufen-kunden-bei-der-konkurrenz) Wie du als Übergeber die Übergabe vorbereitest, steht im Beitrag [Betriebsübergabe vorbereiten](/wissen/betriebsuebergabe-vorbereiten)."
+          "text": "Den genauen Ablauf zeigt die Seite zur [Kundenzufriedenheit und Kundenbindung](/kunden). Warum auch zufriedene Kunden gehen, beschreibt der Beitrag [Warum kaufen Kunden bei der Konkurrenz?](/wissen/warum-kaufen-kunden-bei-der-konkurrenz) Wie du als Übergeber die Übergabe vorbereitest, steht im Beitrag [Betriebsübergabe vorbereiten](/wissen/betriebsuebergabe-vorbereiten)."
         }
       ]
     }

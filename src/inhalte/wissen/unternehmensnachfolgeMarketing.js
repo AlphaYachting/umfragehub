@@ -81,7 +81,7 @@ const beitrag = {
       "bloecke": [
         {
           "typ": "absatz",
-          "text": "Bis 2035 stehen in Österreich rund 56.600 Arbeitgeberbetriebe mit knapp 780.000 Beschäftigten vor einer möglichen Übergabe (KMU Forschung Austria, 2026). Zu Steuern, Recht und Finanzierung gibt es viel Rat. Zum Marketing, das mit übergeben wird, findest du kaum etwas. Dabei ist es oft der größte unsichtbare Teil des Betriebs."
+          "text": "Bis 2035 stehen in Österreich rund 56.600 Arbeitgeberbetriebe mit knapp 780.000 Beschäftigten vor einer möglichen Übergabe (KMU Forschung Austria, 2026). Zu Steuern, Recht und Finanzierung gibt es viel Rat. Zum Marketing, das mit übergeben wird, findest du kaum etwas. Dabei ist es oft der größte unsichtbare Teil des Betriebs. Was der Übergeber vorher festhalten sollte, steht im Beitrag [Betriebsübergabe vorbereiten](/wissen/betriebsuebergabe-vorbereiten)."
         },
         {
           "typ": "begriff",
@@ -182,7 +182,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Was wirklich trägt, sagen Stammkunden und Team der neuen Führung selten von sich aus. Mit andi fragt. klären wir zuerst mit dir und dem Übergeber die richtigen Fragen und führen dann anonyme Interviews mit Kunden und Team, ausgewertet von Menschen bei Rittler & Co. Du weißt, worauf du aufbauen kannst, bevor du Logo, Website oder Slogan anfasst, und hast die Grundlage für deine Positionierung.",
           "knopf": {
-            "text": "So läuft das Positionierungs-Interview",
+            "text": "So läuft die Markenpositionierung mit Interviews",
             "ziel": "/positionierung"
           }
         }
@@ -339,7 +339,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie das abläuft, zeigen die Seiten zur [Positionierung aus dem Unternehmen heraus](/positionierung) und zum [Kunden-Interview](/kunden)."
+          "text": "Wie das abläuft, zeigen die Seiten zur [Markenpositionierung aus dem Unternehmen](/positionierung) und zur [Kundenbefragung als Interview](/kunden)."
         }
       ]
     }

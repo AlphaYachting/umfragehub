@@ -173,7 +173,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Was Kunden mit eurem Namen verbinden, kennt ihr beide nur aus eurer eigenen Sicht, und genau dort gehen eure Meinungen oft auseinander. Mit andi fragt. klären wir zuerst mit Übergeber und Nachfolge die richtigen Fragen und führen dann anonyme Interviews mit Stammkunden und Team, ausgewertet von Menschen bei Rittler & Co. Ihr bekommt Antworten, über die ihr gemeinsam reden könnt, und daraus eine Positionierung, die beide Generationen tragen.",
           "knopf": {
-            "text": "So läuft das Positionierungs-Interview",
+            "text": "So läuft die Markenpositionierung mit Interviews",
             "ziel": "/positionierung"
           }
         }
@@ -290,7 +290,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie die Positionierung mit andi fragt. abläuft, steht auf der Seite [Positionierung aus dem Unternehmen heraus](/positionierung). Warum der Unterschied meist schon im Betrieb steckt, beschreibt der Beitrag [Alleinstellungsmerkmal finden](/wissen/alleinstellungsmerkmal-finden). Sind sich nicht zwei Generationen, sondern mehrere Gesellschafter uneinig, hilft der Beitrag [Gesellschafter uneinig im Marketing](/wissen/gesellschafter-uneinig-marketing)."
+          "text": "Wie die Positionierung mit andi fragt. abläuft, steht auf der Seite [Markenpositionierung aus dem Unternehmen](/positionierung). Warum der Unterschied meist schon im Betrieb steckt, beschreibt der Beitrag [Alleinstellungsmerkmal finden](/wissen/alleinstellungsmerkmal-finden). Sind sich nicht zwei Generationen, sondern mehrere Gesellschafter uneinig, hilft der Beitrag [Gesellschafter uneinig im Marketing](/wissen/gesellschafter-uneinig-marketing)."
         }
       ]
     }

@@ -358,7 +358,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "In welchem Feld dein Team steht, sagen dir die Leute, die KI auf eigene Faust nutzen oder sich Sorgen machen, selten im Gang. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinem Team, ausgewertet von Menschen bei Rittler & Co. Du siehst, wo ihr steht, und weißt, ob du zuerst Regeln, Gespräche oder Schulung brauchst.",
           "knopf": {
-            "text": "So läuft das Team-Interview",
+            "text": "So läuft die Mitarbeiterbefragung als Interview",
             "ziel": "/team"
           }
         },
@@ -408,7 +408,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie das Team-Interview abläuft, steht auf der Seite [Team-Interview mit andi fragt.](/team). Was mit den Antworten sonst noch möglich ist, zeigt der Beitrag [Mitarbeiterbefragung: Was tun mit den Ergebnissen?](/wissen/mitarbeiterbefragung-ergebnisse)."
+          "text": "Wie das Team-Interview abläuft, steht auf der Seite [Mitarbeiterbefragung als Interview](/team). Was mit den Antworten sonst noch möglich ist, zeigt der Beitrag [Mitarbeiterbefragung: Was tun mit den Ergebnissen?](/wissen/mitarbeiterbefragung-ergebnisse)."
         },
         {
           "typ": "karten",

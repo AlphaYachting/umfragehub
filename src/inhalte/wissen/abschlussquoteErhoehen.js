@@ -243,7 +243,7 @@ const beitrag = {
       "bloecke": [
         {
           "typ": "absatz",
-          "text": "Manchmal ja, häufig aber nicht allein. Neil Rackham und sein Team haben für das Buch SPIN Selling über 35.000 Verkaufsgespräche ausgewertet. Ein Befund: Preiseinwände kommen besonders oft, wenn viele Produktmerkmale vorgestellt werden, bevor der Kunde einen Nutzen für sich erkannt hat. Der Einwand zeigt dann fehlenden wahrgenommenen Wert, und eine bessere Einwandbehandlung löst das nicht."
+          "text": "Manchmal ja, häufig aber nicht allein. Neil Rackham und sein Team haben für das Buch SPIN Selling über 35.000 Verkaufsgespräche ausgewertet. Ein Befund: Preiseinwände kommen besonders oft, wenn viele Produktmerkmale vorgestellt werden, bevor der Kunde einen Nutzen für sich erkannt hat. Der Einwand zeigt dann fehlenden wahrgenommenen Wert, und eine bessere Einwandbehandlung löst das nicht. Wie du eine Preiserhöhung so begründest, dass Kunden sie nachvollziehen, steht im Beitrag [Preiserhöhung Kunden mitteilen](/wissen/preiserhoehung-kunden-mitteilen)."
         },
         {
           "typ": "absatz",
@@ -328,7 +328,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Wenn Kunden deinem Vertrieb oft sagen, ihr seid zu teuer, bleibt offen, ob sie den Unterschied nicht sehen oder sich gar nicht entscheiden. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinen Verkäufern und deinen Kunden. Menschen bei Rittler & Co werten aus. Du weißt danach, woran deine Angebote hängen und was drinstehen muss, damit sie überzeugen.",
           "knopf": {
-            "text": "So läuft das Vertriebs-Interview",
+            "text": "So findest du, wo Abschlüsse hängen",
             "ziel": "/vertrieb"
           }
         }
@@ -468,7 +468,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie das Vertriebs-Interview abläuft und was ein Hebel wert sein kann, zeigt die Seite [Vertrieb](/vertrieb) mit Umsatzrechner. Warum Kunden zur Konkurrenz gehen, beschreibt der Beitrag [Warum kaufen Kunden bei der Konkurrenz?](/wissen/warum-kaufen-kunden-bei-der-konkurrenz)"
+          "text": "Wie das Vertriebs-Interview abläuft und was ein Hebel wert sein kann, zeigt die Seite [Vertrieb verbessern: wo Abschlüsse hängen](/vertrieb) mit Umsatzrechner. Warum Kunden zur Konkurrenz gehen, beschreibt der Beitrag [Warum kaufen Kunden bei der Konkurrenz?](/wissen/warum-kaufen-kunden-bei-der-konkurrenz)"
         }
       ]
     }
@@ -522,8 +522,8 @@ const beitrag = {
   "abschlussTitel": "Wo bleiben deine Abschlüsse hängen?",
   "passend": [
     "warum-kaufen-kunden-bei-der-konkurrenz",
-    "alleinstellungsmerkmal-finden",
-    "warum-kuendigen-gute-mitarbeiter"
+    "preiserhoehung-kunden-mitteilen",
+    "vertrieb-ankurbeln"
   ],
   "titelgrafik": true
 };

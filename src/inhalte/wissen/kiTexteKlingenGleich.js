@@ -261,7 +261,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Ob dein Lieblingsargument auch der Grund ist, warum Kunden bei dir kaufen, siehst du von innen kaum. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit Kunden und Team, ausgewertet von Menschen bei Rittler & Co. Du bekommst deinen bestätigten Unterschied in den Worten deiner Kunden: genau das, was kein Sprachmodell im Netz findet.",
           "knopf": {
-            "text": "So läuft das Positionierungs-Interview",
+            "text": "So läuft die Markenpositionierung mit Interviews",
             "ziel": "/positionierung"
           }
         }
@@ -402,7 +402,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie das abläuft, steht auf der Seite [Positionierung aus dem Unternehmen heraus](/positionierung). Wie du aus dem Material ein Versprechen machst, zeigt der Beitrag [Alleinstellungsmerkmal finden](/wissen/alleinstellungsmerkmal-finden)."
+          "text": "Wie das abläuft, steht auf der Seite [Positionierung mit Interviews schärfen](/positionierung). Wie du aus dem Material ein Versprechen machst, zeigt der Beitrag [Alleinstellungsmerkmal finden](/wissen/alleinstellungsmerkmal-finden). Was eine unabhängige Prüfung deines Marketings umfasst, steht auf der Seite [Marketing prüfen lassen](/marketing-pruefen)."
         },
         {
           "typ": "karten",
@@ -448,7 +448,7 @@ const beitrag = {
     },
     {
       "q": "Wie hebe ich mich vom Mitbewerb ab, wenn alle mit KI schreiben?",
-      "a": "Mit dem, was der Mitbewerb nicht kopieren kann: warum deine Kunden bei dir kaufen, wie dein Team arbeitet und welche Geschichten Kunden weitererzählen. Wie du daraus ein Versprechen machst, steht im Beitrag [Alleinstellungsmerkmal finden](/wissen/alleinstellungsmerkmal-finden)."
+      "a": "Mit dem, was der Mitbewerb nicht kopieren kann: warum deine Kunden bei dir kaufen, wie dein Team arbeitet und welche Geschichten Kunden weitererzählen. Wie du daraus ein Versprechen machst, steht im Beitrag Alleinstellungsmerkmal finden."
     },
     {
       "q": "Schreibt andi fragt. auch die Texte?",

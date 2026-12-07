@@ -113,7 +113,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Welcher dieser Gründe bei dir zutrifft, kann dir keine Liste sagen. Das wissen nur deine Kunden."
+          "text": "Welcher dieser Gründe bei dir zutrifft, kann dir keine Liste sagen. Das wissen nur deine Kunden. Woran Angebote scheitern, bevor es überhaupt um einen Wechsel geht, zeigt der Beitrag [Abschlussquote erhöhen](/wissen/abschlussquote-erhoehen)."
         }
       ]
     },
@@ -186,7 +186,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Den kleinen Vorbehalt deiner bloß zufriedenen Kunden kennst du meist nicht, und im Einkaufsgremium hat oft jeder seinen eigenen. Mit andi fragt. klären wir zuerst mit dir, welche Kunden wir fragen, und führen dann anonyme Interviews, nicht nur mit dem Einkäufer. Menschen bei Rittler & Co werten aus. Du erfährst, was Kunden zögern lässt, bevor sie leise weniger bestellen, und womit du sie hältst.",
           "knopf": {
-            "text": "So läuft das Kunden-Interview",
+            "text": "So läuft das Interview zur Kundenzufriedenheit",
             "ziel": "/kunden"
           }
         }
@@ -435,7 +435,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Den genauen Ablauf zeigt die Seite zum [Kunden-Interview](/kunden). Wenn auch dein Vertrieb mitreden soll, passt das [Vertriebs-Interview](/vertrieb) dazu."
+          "text": "Den genauen Ablauf zeigt die Seite zur [Kundenbefragung als Interview](/kunden). Wenn auch dein Vertrieb mitreden soll, passt das [Vertriebs-Interview zu verlorenen Aufträgen](/vertrieb) dazu."
         }
       ]
     }
@@ -495,7 +495,7 @@ const beitrag = {
   "passend": [
     "abschlussquote-erhoehen",
     "alleinstellungsmerkmal-finden",
-    "warum-kuendigen-gute-mitarbeiter"
+    "vertrieb-ankurbeln"
   ],
   "titelgrafik": true
 };

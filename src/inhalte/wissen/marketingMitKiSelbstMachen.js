@@ -295,7 +295,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Eine Botschaft, die trägt, braucht beides: Sie kommt von deinen Kunden und ist belegt. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinen Kunden, ausgewertet von Menschen bei Rittler & Co. Du bekommst Kaufgründe in den Worten deiner Kunden, damit deine Texte nicht mehr aus der Innensicht oder dem Durchschnitt entstehen.",
           "knopf": {
-            "text": "So läuft das Kunden-Interview",
+            "text": "So läuft das Interview zur Kundenzufriedenheit",
             "ziel": "/kunden"
           }
         }
@@ -381,7 +381,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Wie das Kunden-Interview abläuft, steht auf der Seite [Kunden-Interview mit andi fragt.](/kunden). Wie du deinen echten Unterschied zum Mitbewerb findest, zeigt der Beitrag [Alleinstellungsmerkmal finden](/wissen/alleinstellungsmerkmal-finden)."
+          "text": "Wie das Kunden-Interview abläuft, steht auf der Seite [Kundenzufriedenheit: warum Kunden bleiben](/kunden). Wie du deinen echten Unterschied zum Mitbewerb findest, zeigt der Beitrag [Alleinstellungsmerkmal finden](/wissen/alleinstellungsmerkmal-finden). Was eine unabhängige Prüfung deines Marketings umfasst, steht auf der Seite [Marketing prüfen lassen](/marketing-pruefen)."
         },
         {
           "typ": "karten",
@@ -510,7 +510,7 @@ const beitrag = {
   "passend": [
     "ki-texte-ueberpruefen",
     "ki-texte-klingen-gleich",
-    "alleinstellungsmerkmal-finden"
+    "ki-einfuehren-mitarbeiter"
   ]
 };
 

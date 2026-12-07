@@ -188,7 +188,7 @@ const beitrag = {
           "typ": "hilfe",
           "text": "Wer ans Gehen denkt, sagt das der neuen Führung in den ersten Monaten kaum ins Gesicht. Mit andi fragt. klären wir zuerst mit dir die richtigen Fragen und führen dann anonyme Interviews mit deinem ganzen Team, ausgewertet von Menschen bei Rittler & Co. Du siehst ohne Namen, welche Sorgen umgehen und was Leute zum Bleiben brauchen, und gehst mit den richtigen Themen in die Einzelgespräche.",
           "knopf": {
-            "text": "So läuft das Team-Interview",
+            "text": "So läuft die Mitarbeiterbefragung als Interview",
             "ziel": "/team"
           }
         }
@@ -315,7 +315,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Alles zum Ablauf steht auf der Seite zum [Team-Interview](/team)."
+          "text": "Alles zum Ablauf steht auf der Seite zur [Mitarbeiterbefragung als Team-Interview](/team)."
         }
       ]
     }
@@ -370,7 +370,7 @@ const beitrag = {
   "passend": [
     "betriebsuebernahme-erste-100-tage",
     "warum-kuendigen-gute-mitarbeiter",
-    "generationenwechsel-familienunternehmen-marke"
+    "mitarbeiter-halten-ohne-gehaltserhoehung"
   ]
 };
 
