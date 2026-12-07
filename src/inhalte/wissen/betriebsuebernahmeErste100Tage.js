@@ -81,7 +81,7 @@ const beitrag = {
       "bloecke": [
         {
           "typ": "absatz",
-          "text": "Weil alle hinschauen. Kunden fragen sich, ob sie sich weiter auf euch verlassen können. Das Team fragt sich, was sich ändert. Lieferanten und Bank wollen wissen, wie du entscheidest. Gleichzeitig hast du am Anfang den freiesten Blick, denn noch ist dir nichts selbstverständlich."
+          "text": "Weil alle hinschauen. Kunden fragen sich, ob sie sich weiter auf euch verlassen können. Das Team fragt sich, was sich ändert. Lieferanten und Bank wollen wissen, wie du entscheidest. Gleichzeitig hast du am Anfang den freiesten Blick, denn noch ist dir nichts selbstverständlich. Was dein Team in dieser Zeit denkt, aber selten sagt, steht im Beitrag [Mitarbeiter nach der Betriebsübernahme halten](/wissen/mitarbeiter-nach-betriebsuebernahme)."
         },
         {
           "typ": "absatz",

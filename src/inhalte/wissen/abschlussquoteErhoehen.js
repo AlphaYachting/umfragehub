@@ -363,7 +363,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Für dich als Vertriebsleitung heißt das: Mit beiden Sichten bekommst du Belege dafür, woran es wirklich liegt, statt die Preisfrage intern ständig zu verteidigen."
+          "text": "Für dich als Vertriebsleitung heißt das: Mit beiden Sichten bekommst du Belege dafür, woran es wirklich liegt, statt die Preisfrage intern ständig zu verteidigen. Welche Kunden nach einer Flaute zuerst wieder kaufen, zeigt der Beitrag [Vertrieb ankurbeln](/wissen/vertrieb-ankurbeln)."
         },
         {
           "typ": "spiegel",

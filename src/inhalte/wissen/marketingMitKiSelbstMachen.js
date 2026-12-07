@@ -117,7 +117,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Eine Umfrage von MARKET für die Wirtschaftskammer (500 Betriebe, Dezember 2025 bis Jänner 2026) zeigt ein ähnliches Bild: Von den Betrieben, die KI nutzen oder testen, setzen 40 % sie in Marketing und Kundenbindung ein, 80 % von ihnen verwenden ChatGPT."
+          "text": "Eine Umfrage von MARKET für die Wirtschaftskammer (500 Betriebe, Dezember 2025 bis Jänner 2026) zeigt ein ähnliches Bild: Von den Betrieben, die KI nutzen oder testen, setzen 40 % sie in Marketing und Kundenbindung ein, 80 % von ihnen verwenden ChatGPT. Was dein Team selbst über KI denkt, bevor du sie einführst, zeigt der Beitrag [KI im Unternehmen einführen](/wissen/ki-einfuehren-mitarbeiter)."
         },
         {
           "typ": "absatz",

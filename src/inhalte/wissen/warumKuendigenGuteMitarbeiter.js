@@ -114,7 +114,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Auch die Zahlen für Österreich zeigen dieses Muster. Laut Arbeitsklima Index der Arbeiterkammer Oberösterreich will rund ein Sechstel der Beschäftigten den Betrieb wechseln. Unter allen, die Beruf oder Betrieb wechseln wollen, berichten 36 % von Zeitdruck (Juli 2025). Wer mit seinen Möglichkeiten zur Mitbestimmung unzufrieden ist, denkt laut derselben Reihe fast dreimal so häufig an einen Jobwechsel (November 2024)."
+          "text": "Auch die Zahlen für Österreich zeigen dieses Muster. Laut Arbeitsklima Index der Arbeiterkammer Oberösterreich will rund ein Sechstel der Beschäftigten den Betrieb wechseln. Unter allen, die Beruf oder Betrieb wechseln wollen, berichten 36 % von Zeitdruck (Juli 2025). Wer mit seinen Möglichkeiten zur Mitbestimmung unzufrieden ist, denkt laut derselben Reihe fast dreimal so häufig an einen Jobwechsel (November 2024). Was außer Geld bindet, wenn die Lohnerhöhung knapp ausfällt, zeigt der Beitrag [Mitarbeiter halten ohne Gehaltserhöhung](/wissen/mitarbeiter-halten-ohne-gehaltserhoehung)."
         },
         {
           "typ": "absatz",
@@ -249,7 +249,7 @@ const beitrag = {
         },
         {
           "typ": "absatz",
-          "text": "Rechne es für deinen Betrieb selbst nach: Suche und Inserate, Einarbeitung, Mehrarbeit im Team, Fehler in der Übergangszeit und das Wissen, das mit der Person geht. Leichter wird die Nachbesetzung nicht. Laut WKO-Fachkräfteradar 2026 spüren 78 % der befragten Betriebe einen Fachkräftemangel, hochgerechnet sind rund 155.000 Stellen für Fachkräfte offen."
+          "text": "Rechne es für deinen Betrieb selbst nach: Suche und Inserate, Einarbeitung, Mehrarbeit im Team, Fehler in der Übergangszeit und das Wissen, das mit der Person geht. Leichter wird die Nachbesetzung nicht. Laut WKO-Fachkräfteradar 2026 spüren 78 % der befragten Betriebe einen Fachkräftemangel, hochgerechnet sind rund 155.000 Stellen für Fachkräfte offen. Besonders hoch ist das Risiko nach einem Abbau: Wie du dann die hältst, die bleiben sollen, steht im Beitrag [Personalabbau: Wie du die Bleibenden hältst](/wissen/personalabbau-mitarbeiter-halten)."
         },
         {
           "typ": "zitat",
