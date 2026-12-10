@@ -303,7 +303,7 @@ export const FRAGE_FELDER = [
   "typ", "text", "hilfetext", "erklaerung", "pflicht",
   "optionen", "skalaMin", "skalaMax", "skalaLabelLinks", "skalaLabelRechts", "skalaBilder",
   "stufenWorte", "matrixZeilen", "matrixZeilenIds",
-  "auswertungstag", "sprachantwortErlaubt",
+  "auswertungstag", "sprachantwortErlaubt", "kontaktFelder",
   "schluessel", "kernfrage", "kernversion",
   "minAuswahl", "maxAuswahl", "polaritaet", "bezugSchluessel",
 ];
