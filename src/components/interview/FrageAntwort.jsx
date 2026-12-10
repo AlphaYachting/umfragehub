@@ -54,6 +54,51 @@ function SkalaLegende({ min, max, links, rechts, mitlaufend }) {
   );
 }
 
+// Kontaktfelder: Variante des Fragetyps „freitext“ (nur wenn an der Frage kontaktFelder gefüllt ist).
+// Gespeichert wird wie bei jedem Freitext ein Text — je ausgefülltem Feld eine Zeile „Label: Wert“.
+// Auswertung, Export und Datenmodell der Antworten bleiben damit unverändert.
+const EMAIL_MUSTER = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function kontaktFelderDerFrage(frage) {
+  return (Array.isArray(frage.kontaktFelder) ? frage.kontaktFelder : [])
+    .filter((f) => f && f.schluessel && f.label);
+}
+
+function kontaktAlsText(felder, werte) {
+  return felder
+    .map((f) => [f, String(werte[f.schluessel] || "").trim()])
+    .filter(([, w]) => w)
+    .map(([f, w]) => `${f.label}: ${w}`)
+    .join("\n");
+}
+
+// Beim Fortsetzen kommt nur der gespeicherte Text zurück — daraus die Felder wieder füllen
+function kontaktAusText(felder, text) {
+  const werte = {};
+  let aktuell = null;
+  String(text || "").split("\n").forEach((zeile) => {
+    const feld = felder.find((f) => zeile.startsWith(`${f.label}: `));
+    if (feld) {
+      aktuell = feld.schluessel;
+      werte[aktuell] = zeile.slice(feld.label.length + 2);
+    } else if (aktuell) {
+      werte[aktuell] += `\n${zeile}`;
+    }
+  });
+  return werte;
+}
+
+// Was fehlt noch? Ganz leer ist in Ordnung (wer nichts einträgt, bleibt anonym).
+function kontaktPruefen(felder, werte) {
+  const gefuellt = (f) => String(werte[f.schluessel] || "").trim();
+  if (!felder.some((f) => gefuellt(f))) return "";
+  const emailFalsch = felder.find((f) => f.art === "email" && gefuellt(f) && !EMAIL_MUSTER.test(gefuellt(f)));
+  if (emailFalsch) return "email";
+  const fehlt = felder.find((f) => f.pflicht && !gefuellt(f));
+  if (fehlt) return `fehlt:${fehlt.label}`;
+  return "";
+}
+
 const REDUZIERTE_BEWEGUNG = typeof window !== "undefined" &&
   window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -686,6 +731,70 @@ export default function FrageAntwort({ frage, wert, onChange, ansprache, textKon
 
   // freitext
   if (frage.typ === "freitext") {
+    const kontaktFelder = kontaktFelderDerFrage(frage);
+    if (kontaktFelder.length > 0) {
+      const sie = ansprache === "sie";
+      const werte = v.kontakt || kontaktAusText(kontaktFelder, v.text);
+      const problem = kontaktPruefen(kontaktFelder, werte);
+      const hinweis = problem === "email"
+        ? `Bitte ${sie ? "prüfen Sie" : "prüf"} die E-Mail-Adresse.`
+        : problem.startsWith("fehlt:")
+          ? `Es fehlt noch: ${t(problem.slice(6))}. Oder ${sie ? "lassen Sie" : "lass"} alle Felder leer.`
+          : "";
+      const setze = (schluessel, wertNeu) => {
+        const neu = { ...werte, [schluessel]: wertNeu };
+        onChange({
+          ...v,
+          kontakt: neu,
+          text: kontaktAlsText(kontaktFelder, neu),
+          kontaktUngueltig: !!kontaktPruefen(kontaktFelder, neu),
+          eingabeart: "tippen",
+          transkriptKorrigiert: false,
+        });
+      };
+      const autoErgaenzen = { email: "email", tel: "tel" };
+      return (
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          {kontaktFelder.map((f) => {
+            const feldId = `kontakt-${frage.id}-${f.schluessel}`;
+            const wertFeld = werte[f.schluessel] || "";
+            return (
+              <div key={f.schluessel}>
+                <label htmlFor={feldId} style={{ display: "block", color: "var(--farbe-text)", fontSize: "14.5px", fontWeight: 600, marginBottom: 6 }}>
+                  {t(f.label)}
+                  {!f.pflicht && <span style={{ color: "var(--farbe-grau-mid)", fontWeight: 500 }}> (freiwillig)</span>}
+                </label>
+                {f.art === "mehrzeilig" ? (
+                  <textarea
+                    id={feldId}
+                    value={wertFeld}
+                    onChange={(e) => setze(f.schluessel, e.target.value)}
+                    rows={3}
+                    className="interview-textfeld"
+                    style={{ minHeight: 88 }}
+                  />
+                ) : (
+                  <input
+                    id={feldId}
+                    type={f.art === "email" ? "email" : f.art === "tel" ? "tel" : "text"}
+                    inputMode={f.art === "email" ? "email" : f.art === "tel" ? "tel" : undefined}
+                    autoComplete={autoErgaenzen[f.art] || (f.schluessel === "name" ? "name" : "off")}
+                    autoCapitalize={f.art === "email" ? "none" : undefined}
+                    value={wertFeld}
+                    onChange={(e) => setze(f.schluessel, e.target.value)}
+                    className="interview-textfeld"
+                    style={{ minHeight: 52 }}
+                  />
+                )}
+              </div>
+            );
+          })}
+          <p aria-live="polite" style={{ color: "var(--farbe-text-daempft)", fontSize: "13.5px", fontWeight: 600, minHeight: 20, margin: 0 }}>
+            {hinweis}
+          </p>
+        </div>
+      );
+    }
     return (
       <div>
         <textarea
