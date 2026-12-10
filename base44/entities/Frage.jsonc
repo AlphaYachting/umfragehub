@@ -92,6 +92,45 @@
       "title": "Fragenschl\u00fcssel",
       "type": "string"
     },
+    "kontaktFelder": {
+      "description": "Optional, nur Fragetyp freitext: statt eines Textfelds erscheinen diese Eingabefelder (z. B. Name, E-Mail). Gespeichert wird ein Text mit je einer Zeile \u201eLabel: Wert\u201c. Leer = normales Textfeld.",
+      "items": {
+        "properties": {
+          "art": {
+            "default": "text",
+            "enum": [
+              "text",
+              "email",
+              "tel",
+              "mehrzeilig"
+            ],
+            "title": "Art",
+            "type": "string"
+          },
+          "label": {
+            "title": "Beschriftung",
+            "type": "string"
+          },
+          "pflicht": {
+            "default": false,
+            "description": "Muss ausgef\u00fcllt sein, sobald irgendein Feld ausgef\u00fcllt ist. Ganz leer bleibt erlaubt.",
+            "title": "Pflicht",
+            "type": "boolean"
+          },
+          "schluessel": {
+            "title": "Schl\u00fcssel",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schluessel",
+          "label"
+        ],
+        "type": "object"
+      },
+      "title": "Kontaktfelder",
+      "type": "array"
+    },
     "skalaBilder": {
       "description": "Optional, nur Fragetyp skala: je Eintrag ein antippbares Bild statt der Zahlenkn\u00f6pfe. Gespeichert wird die Zahl (wert) des gew\u00e4hlten Eintrags. Leer = Zahlenkn\u00f6pfe wie bisher.",
       "items": {
