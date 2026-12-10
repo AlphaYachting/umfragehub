@@ -301,7 +301,7 @@ export function zeilenIdAusText(text, vorhandene = []) {
 // ---------------------------------------------------------------------------
 export const FRAGE_FELDER = [
   "typ", "text", "hilfetext", "erklaerung", "pflicht",
-  "optionen", "skalaMin", "skalaMax", "skalaLabelLinks", "skalaLabelRechts",
+  "optionen", "skalaMin", "skalaMax", "skalaLabelLinks", "skalaLabelRechts", "skalaBilder",
   "stufenWorte", "matrixZeilen", "matrixZeilenIds",
   "auswertungstag", "sprachantwortErlaubt",
   "schluessel", "kernfrage", "kernversion",
@@ -343,6 +343,7 @@ export function frageAusImport(f, fallbackContainer) {
     skalaMax: f.skalaMax ?? 5,
     skalaLabelLinks: f.skalaLabelLinks || "",
     skalaLabelRechts: f.skalaLabelRechts || "",
+    skalaBilder: Array.isArray(f.skalaBilder) && f.skalaBilder.length ? f.skalaBilder : undefined,
     stufenWorte: f.stufenWorte || [],
     matrixZeilen,
     matrixZeilenIds,
