@@ -92,6 +92,28 @@
       "title": "Fragenschl\u00fcssel",
       "type": "string"
     },
+    "skalaBilder": {
+      "description": "Optional, nur Fragetyp skala: je Eintrag ein antippbares Bild statt der Zahlenkn\u00f6pfe. Gespeichert wird die Zahl (wert) des gew\u00e4hlten Eintrags. Leer = Zahlenkn\u00f6pfe wie bisher.",
+      "items": {
+        "properties": {
+          "bild": {
+            "title": "Bild-Adresse",
+            "type": "string"
+          },
+          "wert": {
+            "title": "Wert",
+            "type": "number"
+          }
+        },
+        "required": [
+          "wert",
+          "bild"
+        ],
+        "type": "object"
+      },
+      "title": "Skala-Bilder",
+      "type": "array"
+    },
     "skalaLabelLinks": {
       "title": "Skala-Label links",
       "type": "string"
