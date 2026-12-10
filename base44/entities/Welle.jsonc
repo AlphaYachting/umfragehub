@@ -1,6 +1,12 @@
 {
   "name": "Welle",
   "properties": {
+    "abschlussHtml": {
+      "description": "Optional: eigenes HTML-Layout f\u00fcr die Abschlussseite dieser Welle. Leer = Standard-Abschlussseite. Wird beim Kopieren einer Welle nicht \u00fcbernommen.",
+      "format": "textarea",
+      "title": "Abschlussseite: eigenes Layout (HTML)",
+      "type": "string"
+    },
     "abschlusstext": {
       "format": "textarea",
       "title": "Abschlusstext",
@@ -37,6 +43,33 @@
       "format": "date",
       "title": "L\u00e4uft bis",
       "type": "string"
+    },
+    "farben": {
+      "description": "Optional: Farben nur f\u00fcr diese Welle, als Hex-Wert (z. B. #ffe600). Leere Eintr\u00e4ge = Farben des Projekts. Wird beim Kopieren einer Welle nicht \u00fcbernommen.",
+      "properties": {
+        "akzent": {
+          "description": "Fortschrittsbalken, Fokusrahmen und kleine Akzente",
+          "title": "Akzent",
+          "type": "string"
+        },
+        "markierung": {
+          "description": "Textmarker f\u00fcr das betonte Wort im Fragetext",
+          "title": "Markierung",
+          "type": "string"
+        },
+        "weiter": {
+          "description": "Fl\u00e4che des Weiter-Knopfs",
+          "title": "Weiter-Knopf",
+          "type": "string"
+        },
+        "weiterText": {
+          "description": "Schrift auf dem Weiter-Knopf",
+          "title": "Weiter-Knopf: Schrift",
+          "type": "string"
+        }
+      },
+      "title": "Farben dieser Welle",
+      "type": "object"
     },
     "geschaetzteDauerMinuten": {
       "default": 10,
