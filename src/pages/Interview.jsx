@@ -294,6 +294,8 @@ export default function Interview() {
     }
     const wert = expliziterWert !== undefined ? expliziterWert : answers[item.frage.id];
     if (!testModus && item.frage.pflicht && !istBeantwortet(item.frage, wert)) return;
+    // Kontaktfelder halb ausgefüllt oder E-Mail fehlerhaft: erst korrigieren (ganz leer ist erlaubt)
+    if (wert && wert.kontaktUngueltig) return;
     klicksKurzSperren();
 
     // Antwort im Hintergrund speichern (und offene Antworten nachsenden) — die nächste
@@ -679,7 +681,7 @@ export default function Interview() {
   const sortiererAktiv = istSortierer && sortiererStatus && sortiererStatus.frageId === frage.id;
   const weiterGesperrt = istSortierer
     ? !testModus && !(sortiererAktiv && sortiererStatus.kannWeiter)
-    : !testModus && frage.pflicht && !istBeantwortet(frage, wert);
+    : (!testModus && frage.pflicht && !istBeantwortet(frage, wert)) || !!wert.kontaktUngueltig;
   const weiterBeschriftung = sortiererAktiv && sortiererStatus.beschriftung
     ? sortiererStatus.beschriftung
     : (currentIndex === gesamt - 1 ? "Abschließen" : "Weiter");
