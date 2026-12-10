@@ -88,6 +88,12 @@
       "title": "Erinnerung: Text",
       "type": "string"
     },
+    "startseiteHtml": {
+      "description": "Optional: eigenes HTML-Layout f\u00fcr die Startseite dieser Welle. Leer = Standard-Startseite. Wird beim Kopieren einer Welle nicht \u00fcbernommen.",
+      "format": "textarea",
+      "title": "Startseite: eigenes Layout (HTML)",
+      "type": "string"
+    },
     "status": {
       "default": "entwurf",
       "enum": [
