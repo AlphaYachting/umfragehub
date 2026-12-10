@@ -18,6 +18,7 @@ import { werteSortiererFertig } from "@/lib/werteSortierer";
 import RechtlicheFusszeile from "@/components/interview/RechtlicheFusszeile";
 import ErklaerungBlock from "@/components/interview/ErklaerungBlock";
 import BrowserHinweis from "@/components/interview/BrowserHinweis";
+import StartseiteIndividuell from "@/components/interview/StartseiteIndividuell";
 
 // Browser-Speicher kann gesperrt sein (privater Modus, eingebettete Browser in Mail-/Messenger-Apps,
 // strenge Datenschutz-Einstellungen). Die Befragung muss dann trotzdem laufen — nur das
@@ -494,6 +495,28 @@ export default function Interview() {
   }
 
   if (screen === "welcome") {
+    // Individuelle Startseite: nur wenn an dieser Welle ein eigenes Layout hinterlegt ist.
+    // Ohne das Feld startseiteHtml läuft unverändert die Standard-Startseite darunter.
+    if (String(welle.startseiteHtml || "").trim()) {
+      return (
+        <div className="min-h-screen flex flex-col" style={{ background: "var(--farbe-bg)" }}>
+          <StartseiteIndividuell
+            html={welle.startseiteHtml}
+            projekt={projekt}
+            welle={welle}
+            textKontext={textKontext}
+            kannFortsetzen={kannFortsetzen}
+            onStart={starten}
+            onDatenschutz={() => setScreen("datenschutz")}
+          />
+          <div className="px-5 pb-5">
+            <div className="max-w-[560px] mx-auto">
+              <RechtlicheFusszeile projekt={projekt} />
+            </div>
+          </div>
+        </div>
+      );
+    }
     const zusicherungen = [
       welle.einladungsModus === "persoenlich" && einladungsToken
         ? { icon: Shield, lead: "Antworten bleiben anonym.", text: `Wir sehen nur, ob ${a.duSie} teilgenommen ${a.hastHaben} — nicht, was ${a.duSie} ${a.duSie === "Sie" ? "antworten" : "antwortest"}. Antworten werden ohne Name, E-Mail und Gerät gespeichert und erst ab ${welle.mindestTeilnehmer || 6} abgeschlossenen Befragungen überhaupt sichtbar.` }
