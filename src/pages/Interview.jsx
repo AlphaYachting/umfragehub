@@ -112,6 +112,18 @@ export default function Interview() {
       setWelle(d.welle);
       setProjekt(d.projekt);
       themeVariablenSetzen(d.projekt);
+      // Farben nur für diese Welle (Feld farben, optional) — überschreiben die Projektfarben.
+      // Ohne das Feld bleibt alles bei den Farben des Projekts.
+      {
+        const wellenFarben = d.welle?.farben || {};
+        const wurzel = document.documentElement;
+        const hex = (w) => (/^#[0-9a-f]{3,8}$/i.test(String(w || "").trim()) ? String(w).trim() : "");
+        if (hex(wellenFarben.markierung)) wurzel.style.setProperty("--farbe-marker", hex(wellenFarben.markierung));
+        else wurzel.style.removeProperty("--farbe-marker");
+        if (hex(wellenFarben.akzent)) wurzel.style.setProperty("--farbe-akzent", hex(wellenFarben.akzent));
+        if (hex(wellenFarben.weiter)) wurzel.style.setProperty("--farbe-gut", hex(wellenFarben.weiter));
+        if (hex(wellenFarben.weiterText)) wurzel.style.setProperty("--farbe-weiter-text", hex(wellenFarben.weiterText));
+      }
       if (d.welle?.name) document.title = d.welle.name;
 
       // Flache Fragenliste
@@ -637,6 +649,25 @@ export default function Interview() {
   }
 
   if (screen === "abschluss") {
+    // Individuelle Abschlussseite: nur wenn an dieser Welle ein eigenes Layout hinterlegt ist.
+    if (String(welle.abschlussHtml || "").trim()) {
+      return (
+        <div className="min-h-screen flex flex-col" style={{ background: "var(--farbe-bg)" }}>
+          <StartseiteIndividuell
+            html={welle.abschlussHtml}
+            projekt={projekt}
+            welle={welle}
+            textKontext={textKontext}
+            kannFortsetzen={false}
+          />
+          <div className="px-5 pb-5">
+            <div className="max-w-[560px] mx-auto">
+              <RechtlicheFusszeile projekt={projekt} />
+            </div>
+          </div>
+        </div>
+      );
+    }
     return (
       <div className="min-h-screen flex items-center justify-center p-5" style={{ background: "var(--farbe-bg)" }}>
         <div className="max-w-[560px] w-full text-center">
