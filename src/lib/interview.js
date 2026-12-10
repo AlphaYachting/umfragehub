@@ -343,7 +343,6 @@ export function frageAusImport(f, fallbackContainer) {
     skalaMax: f.skalaMax ?? 5,
     skalaLabelLinks: f.skalaLabelLinks || "",
     skalaLabelRechts: f.skalaLabelRechts || "",
-    skalaBilder: Array.isArray(f.skalaBilder) && f.skalaBilder.length ? f.skalaBilder : undefined,
     stufenWorte: f.stufenWorte || [],
     matrixZeilen,
     matrixZeilenIds,
