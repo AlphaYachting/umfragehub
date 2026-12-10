@@ -307,6 +307,44 @@ export default function FrageAntwort({ frage, wert, onChange, ansprache, textKon
     const punkte = [];
     for (let i = min; i <= max; i++) punkte.push(i);
     const mitLabels = !!(frage.skalaLabelLinks || frage.skalaLabelRechts);
+    // Bildskala: ist an der Frage skalaBilder gefüllt, erscheint je Eintrag ein antippbares Bild
+    // statt der Zahlenknöpfe. Gespeichert wird wie bisher die Zahl des gewählten Eintrags.
+    const bilder = (Array.isArray(frage.skalaBilder) ? frage.skalaBilder : [])
+      .filter((b) => b && b.bild && b.wert !== undefined && b.wert !== null && b.wert !== "" && !isNaN(Number(b.wert)));
+    if (bilder.length > 0) {
+      const etwasGewaehlt = bilder.some((b) => Number(b.wert) === v.zahl);
+      return (
+        <div>
+          {mitLabels && (
+            <SkalaLegende min={min} max={max} links={t(frage.skalaLabelLinks || "")} rechts={t(frage.skalaLabelRechts || "")} />
+          )}
+          <div
+            role="group"
+            aria-label={`Skala von ${min} bis ${max}`}
+            className={`interview-bildskala ${etwasGewaehlt ? "interview-bildskala-gewaehlt" : ""}`}
+            style={{ gridTemplateColumns: `repeat(${bilder.length}, 1fr)` }}
+          >
+            {bilder.map((b) => {
+              const stufe = Number(b.wert);
+              const aktiv = v.zahl === stufe;
+              return (
+                <button
+                  key={stufe}
+                  type="button"
+                  aria-pressed={aktiv}
+                  aria-label={`${stufe} von ${max}`}
+                  onClick={(e) => { einrastenSpuerbar(e.currentTarget); onChange({ ...v, zahl: stufe }); }}
+                  className={`interview-bildskala-btn ${aktiv ? "interview-bildskala-btn-aktiv" : ""}`}
+                >
+                  <img src={b.bild} alt="" draggable={false} />
+                  <span className="interview-bildskala-zahl">{stufe}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      );
+    }
     return (
       <div>
         {mitLabels && (
