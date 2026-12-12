@@ -1,0 +1,88 @@
+{
+  "description": "Eine Ma\u00dfnahme zu einem Projekt f\u00fcr das Kunden-Cockpit. Der Kunde sieht nur Titel, betroffene Kennzahl und Stand, und erst nach der Freischaltung. Wie eine Ma\u00dfnahme umgesetzt wird, steht im Lastenheft und in der internen Notiz, nie im Cockpit. Nur f\u00fcr Admins.",
+  "name": "Massnahme",
+  "properties": {
+    "beispiel": {
+      "default": false,
+      "description": "Platzhalter nur f\u00fcr die Darstellung. Wird dem Kunden nie gezeigt.",
+      "title": "Beispiel",
+      "type": "boolean"
+    },
+    "betrifft": {
+      "description": "Name der Kennzahl oder des Themas",
+      "title": "Betrifft",
+      "type": "string"
+    },
+    "description": {
+      "description": "Kurze Beschreibung des Datensatzes f\u00fcr Suche und Vorschau, bis 1000 Zeichen.",
+      "maxLength": 1000,
+      "title": "Beschreibung",
+      "type": "string"
+    },
+    "kundenSichtbar": {
+      "default": false,
+      "title": "F\u00fcr den Kunden sichtbar",
+      "type": "boolean"
+    },
+    "notizIntern": {
+      "format": "textarea",
+      "title": "Interne Notiz",
+      "type": "string"
+    },
+    "projektId": {
+      "title": "Projekt ID",
+      "type": "string"
+    },
+    "reihenfolge": {
+      "default": 0,
+      "title": "Reihenfolge",
+      "type": "number"
+    },
+    "stand": {
+      "default": "offen",
+      "enum": [
+        "offen",
+        "in_arbeit",
+        "umgesetzt"
+      ],
+      "title": "Stand",
+      "type": "string"
+    },
+    "titel": {
+      "title": "Titel",
+      "type": "string"
+    },
+    "umgesetztAm": {
+      "format": "date",
+      "title": "Umgesetzt am",
+      "type": "string"
+    }
+  },
+  "required": [
+    "projektId",
+    "titel"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  },
+  "type": "object"
+}
