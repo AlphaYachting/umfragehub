@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { ArrowRight, Lock, Check } from "lucide-react";
 import {
-  F, H2, tx, fmt, datumLang, rechteText, Etikett, Markierung,
+  F, H2, tx, rechteText, Etikett,
   Ausgangsbasis, Zielbild, Massnahmen, Nachmessung, Ergebnis, InterviewKurz,
 } from "@/components/cockpit/BausteinTeile";
 
@@ -256,5 +256,3 @@ export function AnmeldungBereiche({ ansprache, passwort, setPasswort, onSubmit, 
     </div>
   );
 }
-
-export { Markierung, fmt, datumLang };
