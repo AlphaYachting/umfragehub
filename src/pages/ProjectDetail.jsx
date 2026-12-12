@@ -33,6 +33,7 @@ import LinkAktionen from "@/components/verwaltung/LinkAktionen";
 import VerlaufChart from "@/components/verwaltung/VerlaufChart";
 import KundenzugangBox from "@/components/verwaltung/KundenzugangBox";
 import AuswertungBox from "@/components/verwaltung/AuswertungBox";
+import BereicheBox from "@/components/verwaltung/BereicheBox";
 import {
   ladeProjekt,
   projektAusZwischenspeicher,
@@ -61,7 +62,7 @@ export default function ProjectDetail() {
   const [beschaeftigt, setBeschaeftigt] = useState(null);
   const [reiter, setReiter] = useState(() => {
     const r = new URLSearchParams(window.location.search).get("reiter");
-    return r === "kunde" || r === "auswertung" ? r : "wellen";
+    return r === "kunde" || r === "auswertung" || r === "bereiche" ? r : "wellen";
   }); // Wellen-ID, an der gerade gearbeitet wird
   const ungespeichertRef = useRef(false);
   ungespeichertRef.current = ungespeichert;
@@ -307,7 +308,12 @@ export default function ProjectDetail() {
           </TabsTrigger>
           <TabsTrigger value="kunde">Kundenzugang</TabsTrigger>
           <TabsTrigger value="auswertung">Auswertung</TabsTrigger>
+          <TabsTrigger value="bereiche">Kundenbereiche</TabsTrigger>
         </TabsList>
+
+        <TabsContent value="bereiche" className="mt-4">
+          {reiter === "bereiche" && <BereicheBox projekt={projekt} />}
+        </TabsContent>
 
         <TabsContent value="kunde" className="mt-4">
           <KundenzugangBox projekt={projekt} />
