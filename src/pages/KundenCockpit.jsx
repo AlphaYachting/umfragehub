@@ -67,7 +67,7 @@ export default function KundenCockpit() {
   const alles = vorschau && params.get("alles") === "1";
   const [bausteine, setBausteine] = useState(null);
   const [einstieg, setEinstieg] = useState(null);
-  const [einstiegFertig, setEinstiegFertig] = useState(vorschau);
+  const [einstiegFertig, setEinstiegFertig] = useState(false);
   const [fehlerInfo, setFehlerInfo] = useState(null);
 
   const [daten, setDaten] = useState(null);
@@ -136,8 +136,8 @@ export default function KundenCockpit() {
   }, [code, vorschau, vorschauPhase, alles]);
 
   // Vor der Anmeldung: Gibt es Kundenbereiche, und in welcher Ansprache steht die Anmeldeseite?
+  // Läuft auch bei ?vorschau=1: Wer dabei nicht als Admin angemeldet ist, landet auf der Anmeldeseite.
   useEffect(() => {
-    if (vorschau) return undefined;
     let aktiv = true;
     (async () => {
       try {
@@ -147,7 +147,7 @@ export default function KundenCockpit() {
       if (aktiv) setEinstiegFertig(true);
     })();
     return () => { aktiv = false; };
-  }, [code, vorschau]);
+  }, [code]);
 
   // Erster Aufruf: Vorschau oder gemerktes Passwort, sonst Anmeldung
   useEffect(() => {
