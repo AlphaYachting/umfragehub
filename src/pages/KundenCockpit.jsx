@@ -114,17 +114,19 @@ export default function KundenCockpit() {
         return;
       }
       // Kundenbereiche dazuladen. Jeder Fehler hier heißt: Cockpit wie bisher.
-      let b = null;
+      // undefined heißt: keine Antwort bekommen. Dann bleibt stehen, was schon zu sehen ist,
+      // damit ein kurzer Aussetzer beim stillen Auffrischen die Ansicht nicht umschaltet.
+      let b;
       try {
         const rb = await base44.functions.invoke("kundenBereiche", {
           aktion: "laden", code, passwort: pw ?? pwRef.current, adminVorschau: vorschau, alles,
         });
-        if (rb?.data && !rb.data.error && rb.data.aktiv) b = rb.data;
+        if (rb?.data && !rb.data.error) b = rb.data.aktiv ? rb.data : null;
       } catch (e) { /* Cockpit wie bisher */ }
       setFehler("");
       setFehlerInfo(null);
       setBrauchtPasswort(false);
-      setBausteine(b);
+      if (b !== undefined) setBausteine(b);
       setDaten(d);
       if (!vorschau && pw !== undefined) schreiben(speicherSchluessel(code), pw);
     } catch (e) {
