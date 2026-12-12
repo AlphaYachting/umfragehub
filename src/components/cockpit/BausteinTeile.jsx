@@ -54,7 +54,21 @@ const INSTRUMENT = {
   },
 };
 const instrument = (m) => INSTRUMENT[m?.instrument] || INSTRUMENT.aussenblick;
-const farbeFuer = (wert, zielmarke) => (zielmarke == null ? F.text : (wert ?? 0) >= zielmarke ? F.gut : F.akzent);
+// Ampel der Skalenkreise wie im freigegebenen Prototyp: bis zur halben Zielmarke rot,
+// darüber orange, ab der Zielmarke grün (bei Zielmarke 8: bis 4 rot, 5 bis 7 orange, ab 8 grün).
+// Ohne Zielmarke gelten 40 und 80 Prozent der Skala. Gerechnet wird mit dem gerundeten Wert.
+const AMPEL = {
+  rot: { f: "#e0352b", s: "#fbe1df" },
+  orange: { f: "#f0a202", s: "#fdf0d2" },
+  gruen: { f: "#1e9e5a", s: "#dff3e8" },
+};
+const farbeFuer = (wert, zielmarke, max = 10) => {
+  if (wert == null) return { f: F.grauMid, s: F.linie };
+  const v = Math.round(wert);
+  const gruenAb = zielmarke != null ? zielmarke : max * 0.8;
+  const rotBis = zielmarke != null ? zielmarke / 2 : max * 0.4;
+  return v >= gruenAb ? AMPEL.gruen : v <= rotBis ? AMPEL.rot : AMPEL.orange;
+};
 const schluessel = (w) => w.schluessel || w.name;
 
 export function Etikett({ children, className = "" }) {
@@ -78,11 +92,13 @@ export function Ring({ wert, max = 10, anteil, groesse = 96, staerke = 9, farbe 
   const u = 2 * Math.PI * r;
   const p = Math.max(0, Math.min(1, anteil != null ? anteil / 100 : (wert || 0) / max));
   const c = groesse / 2;
+  const ton = typeof farbe === "string" ? farbe : farbe.f;
+  const spur = typeof farbe === "string" ? F.linie : farbe.s;
   return (
     <svg width={groesse} height={groesse} viewBox={`0 0 ${groesse} ${groesse}`} role="img" aria-label={`${titel ? `${titel}: ` : ""}${fmt(wert)} von ${fmt(max)}`} className="shrink-0">
-      <circle cx={c} cy={c} r={r} fill="none" stroke={F.linie} strokeWidth={staerke} />
+      <circle cx={c} cy={c} r={r} fill="#ffffff" stroke={spur} strokeWidth={staerke} />
       {p > 0 && (
-        <circle cx={c} cy={c} r={r} fill="none" stroke={farbe} strokeWidth={staerke} strokeLinecap="round"
+        <circle cx={c} cy={c} r={r} fill="none" stroke={ton} strokeWidth={staerke} strokeLinecap="round"
           strokeDasharray={`${u * p} ${u}`} transform={`rotate(-90 ${c} ${c})`} />
       )}
       <text x="50%" y="50%" dominantBaseline="central" textAnchor="middle" fontSize={groesse * 0.3} fontWeight="900" fill={F.text} style={{ fontFamily: "inherit" }}>
@@ -122,14 +138,14 @@ function ZweiRinge({ links, rechts, max, zielmarke, titelLinks, titelRechts }) {
       {links != null && (
         <>
           <div className="flex items-center gap-4">
-            <Ring wert={links} max={max} groesse={104} farbe={farbeFuer(links, zielmarke)} titel={titelLinks} />
+            <Ring wert={links} max={max} groesse={104} farbe={farbeFuer(links, zielmarke, max)} titel={titelLinks} />
             <p className="text-[15px] font-semibold">{titelLinks}</p>
           </div>
           <ArrowRight size={26} aria-hidden="true" style={{ color: F.grauMid }} />
         </>
       )}
       <div className="flex items-center gap-4">
-        <Ring wert={rechts} max={max} groesse={104} farbe={farbeFuer(rechts, zielmarke)} titel={titelRechts} />
+        <Ring wert={rechts} max={max} groesse={104} farbe={farbeFuer(rechts, zielmarke, max)} titel={titelRechts} />
         <p className="text-[15px] font-semibold">{titelRechts}</p>
       </div>
     </div>
@@ -155,7 +171,7 @@ export function Ausgangsbasis({ m, firma, sie }) {
 
       {m.gesamt != null && (
         <div className="mt-9 rounded-[20px] px-6 sm:px-9 py-8 flex flex-wrap items-center gap-x-9 gap-y-6" style={{ background: F.grau }}>
-          <Ring wert={m.gesamt} max={m.skalaMax} anteil={m.gesamtAnteil} groesse={132} staerke={12} farbe={farbeFuer(m.gesamt, m.zielmarke)} titel={I.gesamt} />
+          <Ring wert={m.gesamt} max={m.skalaMax} anteil={m.gesamtAnteil} groesse={132} staerke={12} farbe={farbeFuer(m.gesamt, m.zielmarke, m.skalaMax)} titel={I.gesamt} />
           <div className="flex-[1_1_320px] min-w-0">
             <p className="text-[24px] leading-tight font-black">{I.gesamt}: {fmt(m.gesamt)} von {fmt(m.skalaMax)}</p>
             {m.zielmarke != null && (
@@ -177,7 +193,7 @@ export function Ausgangsbasis({ m, firma, sie }) {
         {werte.map((w) => (
           <article key={schluessel(w)} className="rounded-[16px] p-6" style={{ border: `1px solid ${F.linie}` }}>
             <div className="flex items-start gap-5">
-              <Ring wert={w.wert} max={m.skalaMax} anteil={w.anteil} groesse={84} farbe={farbeFuer(w.wert, m.zielmarke)} titel={w.name} />
+              <Ring wert={w.wert} max={m.skalaMax} anteil={w.anteil} groesse={84} farbe={farbeFuer(w.wert, m.zielmarke, m.skalaMax)} titel={w.name} />
               <div className="min-w-0">
                 {w.frage && <p className="text-[12px] font-medium uppercase tracking-[0.18em]" style={{ color: F.etikett }}>{w.frage}</p>}
                 <h3 className="mt-1 text-[20px] leading-tight font-extrabold">{w.name}</h3>
