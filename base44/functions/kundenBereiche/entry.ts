@@ -17,7 +17,8 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 //   je Gruppe, keine Antworten.
 // - Entwürfe und Beispiele sieht nur ein angemeldeter Admin, und nur mit alles = true.
 //
-// Bereitstellung: seit 12.12.2026 nur für den Zweig cockpit-bausteine, nicht für main.
+// Bereitstellung: seit 12.12.2026 auf main bereitgestellt, damit die Zweig-Vorschau sie
+// erreicht. Die veröffentlichte Seite ruft sie erst nach dem Zusammenführen auf.
 
 const MAX_FEHLVERSUCHE = 5;
 const SPERRE_MINUTEN = 15;
