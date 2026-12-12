@@ -16,6 +16,8 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 // - Ergebnis: nur Kernaussagen und Themen der freigegebenen Fassung, keine Zahlen
 //   je Gruppe, keine Antworten.
 // - Entwürfe und Beispiele sieht nur ein angemeldeter Admin, und nur mit alles = true.
+//
+// Bereitstellung: seit 12.12.2026 nur für den Zweig cockpit-bausteine, nicht für main.
 
 const MAX_FEHLVERSUCHE = 5;
 const SPERRE_MINUTEN = 15;
