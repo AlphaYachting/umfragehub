@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useParams, useSearchParams } from "react-router-dom";
 import { ArrowRight, Lock, Check, TrendingUp, Sparkles, CalendarDays, RefreshCw, Info } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import Bausteine, { AnmeldungBereiche } from "@/components/cockpit/Bausteine";
 
 // Kunden-Cockpit unter /k/:code: der Auftraggeber sieht mit Passwort, wie weit
 // jede Gruppe ist. Umgesetzt nach dem freigegebenen Prototyp (Design-Canvas
@@ -61,6 +62,13 @@ export default function KundenCockpit() {
   const [params, setParams] = useSearchParams();
   const vorschau = params.get("vorschau") === "1";
   const vorschauPhase = params.get("phase") === "abgeschlossen" ? "abgeschlossen" : null;
+  // Kundenbereiche (Ausgangsbasis, Ergebnis, Zielbild, Nachmessung): Ergänzung über die
+  // Funktion „kundenBereiche“. Meldet sie nichts, bleibt diese Seite genau wie bisher.
+  const alles = vorschau && params.get("alles") === "1";
+  const [bausteine, setBausteine] = useState(null);
+  const [einstieg, setEinstieg] = useState(null);
+  const [einstiegFertig, setEinstiegFertig] = useState(vorschau);
+  const [fehlerInfo, setFehlerInfo] = useState(null);
 
   const [daten, setDaten] = useState(null);
   const [laedt, setLaedt] = useState(true);
@@ -93,7 +101,9 @@ export default function KundenCockpit() {
           schreiben(speicherSchluessel(code), null);
           setBrauchtPasswort(true);
           setDaten(null);
+          setBausteine(null);
         }
+        setFehlerInfo({ art: e, minuten: d?.minuten || 15 });
         setFehler(
           e === "anmelden" ? ""
           : e === "passwort" ? "Das Passwort stimmt nicht. Bitte prüfe die Schreibweise."
@@ -103,16 +113,41 @@ export default function KundenCockpit() {
         );
         return;
       }
+      // Kundenbereiche dazuladen. Jeder Fehler hier heißt: Cockpit wie bisher.
+      let b = null;
+      try {
+        const rb = await base44.functions.invoke("kundenBereiche", {
+          aktion: "laden", code, passwort: pw ?? pwRef.current, adminVorschau: vorschau, alles,
+        });
+        if (rb?.data && !rb.data.error && rb.data.aktiv) b = rb.data;
+      } catch (e) { /* Cockpit wie bisher */ }
       setFehler("");
+      setFehlerInfo(null);
       setBrauchtPasswort(false);
+      setBausteine(b);
       setDaten(d);
       if (!vorschau && pw !== undefined) schreiben(speicherSchluessel(code), pw);
     } catch (e) {
+      setFehlerInfo({ art: "serverfehler" });
       setFehler("Das Cockpit ist gerade nicht erreichbar. Bitte versuche es später noch einmal.");
     } finally {
       setLaedt(false);
     }
-  }, [code, vorschau, vorschauPhase]);
+  }, [code, vorschau, vorschauPhase, alles]);
+
+  // Vor der Anmeldung: Gibt es Kundenbereiche, und in welcher Ansprache steht die Anmeldeseite?
+  useEffect(() => {
+    if (vorschau) return undefined;
+    let aktiv = true;
+    (async () => {
+      try {
+        const res = await base44.functions.invoke("kundenBereiche", { aktion: "einstieg", code });
+        if (aktiv && res?.data?.bereiche) setEinstieg(res.data);
+      } catch (e) { /* Anmeldung wie bisher */ }
+      if (aktiv) setEinstiegFertig(true);
+    })();
+    return () => { aktiv = false; };
+  }, [code, vorschau]);
 
   // Erster Aufruf: Vorschau oder gemerktes Passwort, sonst Anmeldung
   useEffect(() => {
@@ -130,7 +165,7 @@ export default function KundenCockpit() {
   function anmelden(e) {
     e.preventDefault();
     const pw = passwort.trim();
-    if (!pw) { setFehler("Bitte gib dein Passwort ein."); return; }
+    if (!pw) { setFehlerInfo({ art: "leer" }); setFehler("Bitte gib dein Passwort ein."); return; }
     pwRef.current = pw;
     laden({ pw, zaehlen: true });
   }
@@ -140,6 +175,8 @@ export default function KundenCockpit() {
     pwRef.current = "";
     setPasswort("");
     setDaten(null);
+    setBausteine(null);
+    setFehlerInfo(null);
     setBrauchtPasswort(true);
   }
 
@@ -157,11 +194,25 @@ export default function KundenCockpit() {
     return false;
   }
 
-  if (laedt && !daten) {
+  if ((laedt && !daten) || (brauchtPasswort && !einstiegFertig)) {
     return (
       <div className="fixed inset-0 flex items-center justify-center bg-white">
         <div className="w-8 h-8 border-4 border-[#e8e6e4] border-t-[#2d2d2d] rounded-full animate-spin" />
       </div>
+    );
+  }
+
+  if ((brauchtPasswort || !daten) && einstieg?.bereiche) {
+    return (
+      <AnmeldungBereiche
+        ansprache={einstieg.ansprache}
+        passwort={passwort}
+        setPasswort={setPasswort}
+        onSubmit={anmelden}
+        fehler={fehlerInfo}
+        laedt={laedt}
+        kontakt={{ mail: KONTAKT_MAIL, tel: KONTAKT_TEL }}
+      />
     );
   }
 
@@ -177,7 +228,7 @@ export default function KundenCockpit() {
     );
   }
 
-  return (
+  const cockpit = (eingebettet) => (
     <Cockpit
       d={daten}
       onAbmelden={abmelden}
@@ -186,8 +237,24 @@ export default function KundenCockpit() {
       vorschau={daten.vorschau}
       vorschauPhase={vorschauPhase}
       setPhase={(p) => { const n = new URLSearchParams(params); if (p) n.set("phase", p); else n.delete("phase"); setParams(n, { replace: true }); }}
+      eingebettet={eingebettet}
     />
   );
+
+  if (bausteine) {
+    return (
+      <Bausteine
+        d={daten}
+        b={bausteine}
+        interview={cockpit(true)}
+        onAbmelden={abmelden}
+        setAlles={(an) => { const n = new URLSearchParams(params); if (an) n.set("alles", "1"); else n.delete("alles"); setParams(n, { replace: true }); }}
+        kontakt={{ mail: KONTAKT_MAIL, tel: KONTAKT_TEL }}
+      />
+    );
+  }
+
+  return cockpit(false);
 }
 
 // ---------------------------------------------------------------------------
@@ -286,7 +353,7 @@ function Pille({ zielgruppe }) {
   );
 }
 
-function Cockpit({ d, onAbmelden, onInteresse, onAktualisieren, vorschau, vorschauPhase, setPhase }) {
+function Cockpit({ d, onAbmelden, onInteresse, onAktualisieren, vorschau, vorschauPhase, setPhase, eingebettet = false }) {
   const abgeschlossen = d.phase === "abgeschlossen";
   const a = d.anzeigen || {};
   const stand = new Date(d.stand);
@@ -316,7 +383,7 @@ function Cockpit({ d, onAbmelden, onInteresse, onAktualisieren, vorschau, vorsch
         </div>
       )}
 
-      <header style={{ borderBottom: `1px solid ${F.linie}` }}>
+      {!eingebettet && <header style={{ borderBottom: `1px solid ${F.linie}` }}>
         <div className="max-w-[1160px] mx-auto px-6 py-3.5 flex flex-wrap items-center gap-x-8 gap-y-2">
           <p className="text-[24px] font-black">andi fragt<span style={{ color: F.akzent }}>.</span></p>
           <nav aria-label="Bereiche" className="flex-1 flex flex-wrap gap-1">
@@ -333,7 +400,7 @@ function Cockpit({ d, onAbmelden, onInteresse, onAktualisieren, vorschau, vorsch
             )}
           </div>
         </div>
-      </header>
+      </header>}
 
       <Einstieg d={d} standText={standText} onAktualisieren={onAktualisieren} />
 
