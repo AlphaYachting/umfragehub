@@ -1,0 +1,234 @@
+{
+  "description": "Eine Messung zu einem Projekt f\u00fcr das Kunden-Cockpit: Ausgangsbasis bzw. Startwert, Zielbild oder Nachmessung. Gilt f\u00fcr alle drei Instrumente (Au\u00dfenblick-Kennzahlen, Team, Spiegel). Der Kunde sieht eine Messung erst, wenn sie freigegeben und sichtbar geschaltet ist. Das Feld methode verl\u00e4sst den Server nie. Nur f\u00fcr Admins.",
+  "name": "Messung",
+  "properties": {
+    "art": {
+      "default": "start",
+      "description": "start = Ausgangsbasis bzw. Startwert; ziel = Zielbild; nachher = Nachmessung, Puls oder Wiederholung",
+      "enum": [
+        "start",
+        "ziel",
+        "nachher"
+      ],
+      "title": "Art",
+      "type": "string"
+    },
+    "beispiel": {
+      "default": false,
+      "description": "Markiert erfundene Werte, die nur die Darstellung zeigen. Eine Beispiel-Messung wird dem Kunden nie gezeigt, nur in der Admin-Vorschau.",
+      "title": "Beispielwerte",
+      "type": "boolean"
+    },
+    "description": {
+      "description": "Kurze Beschreibung des Datensatzes f\u00fcr Suche und Vorschau, bis 1000 Zeichen.",
+      "maxLength": 1000,
+      "title": "Beschreibung",
+      "type": "string"
+    },
+    "eigeneZahlen": {
+      "description": "Werte, die der Kunde selbst liefert, z. B. Werbebudget im Monat. Leerer Wert = noch offen.",
+      "items": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "wert": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "title": "Zahlen des Kunden",
+      "type": "array"
+    },
+    "einleitung": {
+      "format": "textarea",
+      "title": "Einleitung f\u00fcr den Kunden",
+      "type": "string"
+    },
+    "freigegebenAm": {
+      "format": "date-time",
+      "title": "Freigegeben am",
+      "type": "string"
+    },
+    "freigegebenVon": {
+      "title": "Freigegeben von",
+      "type": "string"
+    },
+    "gesamt": {
+      "description": "Wie er dem Kunden gezeigt wird, z. B. 5.3",
+      "title": "Gesamtwert",
+      "type": "number"
+    },
+    "gesamtAnteil": {
+      "description": "F\u00fcr den Kreis, z. B. 53.2. Leer = aus dem Gesamtwert gerechnet.",
+      "title": "Gesamtwert als Anteil in Prozent",
+      "type": "number"
+    },
+    "instrument": {
+      "default": "aussenblick",
+      "description": "aussenblick = Kennzahlen von au\u00dfen gez\u00e4hlt; team = Kopfzahl und S\u00e4ulen aus dem Team-Interview; spiegel = Abstand zwischen Gruppen bei gleichen Kernfragen",
+      "enum": [
+        "aussenblick",
+        "team",
+        "spiegel"
+      ],
+      "title": "Instrument",
+      "type": "string"
+    },
+    "kundenSichtbar": {
+      "default": false,
+      "description": "Freischaltung. Wirkt nur bei Status freigegeben.",
+      "title": "F\u00fcr den Kunden sichtbar",
+      "type": "boolean"
+    },
+    "kundenSichtbarAm": {
+      "format": "date-time",
+      "title": "F\u00fcr den Kunden sichtbar seit",
+      "type": "string"
+    },
+    "methode": {
+      "description": "Damit die Nachmessung mit denselben Regeln l\u00e4uft. Wird dem Kunden nie gezeigt.",
+      "properties": {
+        "hinweise": {
+          "type": "string"
+        },
+        "kiFragen": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "mitbewerber": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "woerterlisten": {
+          "type": "string"
+        },
+        "zaehlregeln": {
+          "type": "string"
+        }
+      },
+      "title": "Eingefrorene Methode, nur intern",
+      "type": "object"
+    },
+    "notizIntern": {
+      "format": "textarea",
+      "title": "Interne Notiz",
+      "type": "string"
+    },
+    "projektId": {
+      "title": "Projekt ID",
+      "type": "string"
+    },
+    "quellen": {
+      "format": "textarea",
+      "title": "Quellen, f\u00fcr den Kunden sichtbar",
+      "type": "string"
+    },
+    "skalaMax": {
+      "default": 10,
+      "title": "Skala bis",
+      "type": "number"
+    },
+    "status": {
+      "default": "entwurf",
+      "enum": [
+        "entwurf",
+        "freigegeben"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "stichtag": {
+      "format": "date",
+      "title": "Stichtag",
+      "type": "string"
+    },
+    "werte": {
+      "items": {
+        "properties": {
+          "anteil": {
+            "description": "Gez\u00e4hlter Anteil in Prozent, f\u00fcr den Kreis",
+            "type": "number"
+          },
+          "beleg": {
+            "description": "Was gez\u00e4hlt wurde. Kein L\u00f6sungsweg.",
+            "type": "string"
+          },
+          "beschreibung": {
+            "type": "string"
+          },
+          "einfluss": {
+            "description": "eigen = h\u00e4ngt nur an den eigenen Kan\u00e4len; mit_anderen = Mitbewerb oder Google bestimmen mit",
+            "enum": [
+              "eigen",
+              "mit_anderen"
+            ],
+            "type": "string"
+          },
+          "frage": {
+            "type": "string"
+          },
+          "hebel": {
+            "description": "Rang als Hebel, 1 bis 3. Leer = kein Hebel.",
+            "type": "number"
+          },
+          "kostet": {
+            "description": "Was es kostet. Kein L\u00f6sungsweg.",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "schluessel": {
+            "description": "Fester Schl\u00fcssel, bleibt \u00fcber alle Messungen eines Projekts gleich, z. B. sender_clarity",
+            "type": "string"
+          },
+          "wert": {
+            "description": "Angezeigter Wert auf der Skala",
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "title": "Kennzahlen",
+      "type": "array"
+    },
+    "zielmarke": {
+      "description": "Ab diesem Wert gilt eine Kennzahl als in Ordnung. Leer = keine Zielmarke zeigen.",
+      "title": "Zielmarke",
+      "type": "number"
+    }
+  },
+  "required": [
+    "projektId",
+    "art"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  },
+  "type": "object"
+}
