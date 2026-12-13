@@ -9,6 +9,7 @@ import {
   renderFragetext,
   sternchenEntfernen,
   platzhalterErsetzen,
+  erklaerungTeilen,
   matrixZeilenMitIds,
   kapitelTitelAnzeige,
   istMausGeraet,
@@ -17,6 +18,7 @@ import FrageAntwort from "@/components/interview/FrageAntwort";
 import { werteSortiererFertig } from "@/lib/werteSortierer";
 import RechtlicheFusszeile from "@/components/interview/RechtlicheFusszeile";
 import ErklaerungBlock from "@/components/interview/ErklaerungBlock";
+import AntwortHinweis from "@/components/interview/AntwortHinweis";
 import BrowserHinweis from "@/components/interview/BrowserHinweis";
 import StartseiteIndividuell from "@/components/interview/StartseiteIndividuell";
 
@@ -707,6 +709,7 @@ export default function Interview() {
   const frage = item.frage;
   const wert = answers[frage.id] || {};
   const blockNr = item.blockIndex + 1;
+  const kurzgrund = platzhalterErsetzen(erklaerungTeilen(frage.erklaerung).kurz.trim(), textKontext);
   // Mehrstufige Fragen steuern Beschriftung und Freigabe des Weiter-Knopfs selbst (onStatus)
   const istSortierer = frage.typ === "werte_sortierer" || frage.typ === "werte_auswahl";
   const sortiererAktiv = istSortierer && sortiererStatus && sortiererStatus.frageId === frage.id;
@@ -744,19 +747,17 @@ export default function Interview() {
               <span>noch etwa {verbleibendeMin} Min.</span>
             </div>
           </div>
+          {/* Kurzsatz, warum wir fragen — steht über der Frage und führt in sie hinein */}
+          {kurzgrund && <p className="interview-kurzgrund">{kurzgrund}</p>}
           <h2
             ref={frageHeadingRef}
             tabIndex={-1}
             className={`interview-fragetext outline-none ${sternchenEntfernen(platzhalterErsetzen(frage.text, textKontext)).length > 95 ? "interview-fragetext-lang" : ""}`}
-            style={{ color: "var(--farbe-text)", marginBottom: 12 }}
+            style={{ color: "var(--farbe-text)", margin: 0 }}
             dangerouslySetInnerHTML={{ __html: renderFragetext(frage.text, textKontext, { polaritaet: frage.polaritaet }) }}
             aria-label={sternchenEntfernen(platzhalterErsetzen(frage.text, textKontext))}
           />
-          {frage.hilfetext && (
-            <p style={{ color: "var(--farbe-text-daempft)", fontSize: "16px", lineHeight: 1.6, marginBottom: 16 }}>
-              {platzhalterErsetzen(frage.hilfetext, textKontext)}
-            </p>
-          )}
+          <AntwortHinweis typ={frage.typ} text={frage.hilfetext ? platzhalterErsetzen(frage.hilfetext, textKontext) : ""} />
           <ErklaerungBlock
             frage={frage}
             textKontext={textKontext}
