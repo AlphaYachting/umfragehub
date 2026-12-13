@@ -12,7 +12,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Plus, X } from "lucide-react";
-import { FRAGETYP_LABELS, zeilenIdAusText } from "@/lib/interview";
+import { FRAGETYP_LABELS, zeilenIdAusText, erklaerungTeilen, erklaerungZusammen } from "@/lib/interview";
 import { STANDARD_BEGRIFF_NAMEN, werteSortiererVorlage } from "@/lib/werteSortierer";
 
 // Wiederverwendbares Formular für eine Frage (Frage wie auch Bibliotheksfrage)
@@ -192,10 +192,22 @@ export default function FrageForm({ frage, onChange }) {
       </div>
 
       <div className="space-y-2">
+        <Label>Kurzsatz über der Frage (optional)</Label>
+        <Input
+          value={erklaerungTeilen(frage.erklaerung).kurz}
+          onChange={(e) => feld("erklaerung", erklaerungZusammen(e.target.value, erklaerungTeilen(frage.erklaerung).lang))}
+          placeholder="Damit wir wissen, …:"
+        />
+        <p className="text-xs text-muted-foreground">
+          Ein Satz, wofür wir die Antwort brauchen — nie, was wir erwarten. Steht in Grau über der Frage. Leer lassen, wenn die Frage ohne Vorrede wirken soll.
+        </p>
+      </div>
+
+      <div className="space-y-2">
         <Label>Erklärung — „Warum fragen wir das?&ldquo; (optional)</Label>
         <Textarea
-          value={frage.erklaerung || ""}
-          onChange={(e) => feld("erklaerung", e.target.value)}
+          value={erklaerungTeilen(frage.erklaerung).lang}
+          onChange={(e) => feld("erklaerung", erklaerungZusammen(erklaerungTeilen(frage.erklaerung).kurz, e.target.value))}
           rows={3}
           placeholder="Warum stellen wir diese Frage? Was soll der Befragte dabei bedenken?"
         />

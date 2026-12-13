@@ -296,6 +296,32 @@ export function zeilenIdAusText(text, vorhandene = []) {
 }
 
 // ---------------------------------------------------------------------------
+// Kurzsatz über der Frage („Damit wir wissen, …:")
+//
+// Er braucht kein eigenes Datenfeld: Er steht als erste Zeile „Kurz: …" im
+// bestehenden Feld erklaerung. Fragen ohne diese Zeile bleiben unverändert
+// (aufklappbare Erklärung wie bisher). So ändert sich an der Datenstruktur
+// laufender Wellen nichts.
+// ---------------------------------------------------------------------------
+const KURZ_ZEILE = /^[ \t]*Kurz:[ \t]?([^\n]*)(\n\n?|$)/i;
+
+// Roh zerlegen (für den Editor: nichts abschneiden, sonst verschwinden Leerzeichen beim Tippen)
+export function erklaerungTeilen(erklaerung) {
+  const roh = String(erklaerung || "");
+  const m = roh.match(KURZ_ZEILE);
+  if (!m) return { kurz: "", lang: roh };
+  return { kurz: m[1], lang: roh.slice(m[0].length) };
+}
+
+// Kurzsatz und Erklärung wieder in das eine Feld schreiben
+export function erklaerungZusammen(kurz, lang) {
+  const k = String(kurz || "").replace(/\s*\n\s*/g, " ");
+  const l = String(lang || "");
+  if (!k.trim()) return l;
+  return l ? `Kurz: ${k}\n\n${l}` : `Kurz: ${k}`;
+}
+
+// ---------------------------------------------------------------------------
 // Welche Felder eine Frage trägt — EINE Liste für Welleneditor, Bibliothek,
 // Übernahme und Import, damit kein Feld mehr beim Kopieren verloren geht.
 // ---------------------------------------------------------------------------
@@ -336,7 +362,8 @@ export function frageAusImport(f, fallbackContainer) {
     typ: f.typ || "freitext",
     text: f.text || "",
     hilfetext: f.hilfetext || "",
-    erklaerung: f.erklaerung || "",
+    // Import darf den Kurzsatz als eigenes Feld „kurzgrund" liefern — gespeichert wird er in erklaerung
+    erklaerung: f.kurzgrund ? erklaerungZusammen(f.kurzgrund, erklaerungTeilen(f.erklaerung).lang) : (f.erklaerung || ""),
     pflicht: f.pflicht !== false,
     optionen: f.optionen || [],
     skalaMin: f.skalaMin ?? 1,

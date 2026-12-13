@@ -1,15 +1,17 @@
 import React, { useRef } from "react";
 import { Info } from "lucide-react";
-import { platzhalterErsetzen } from "@/lib/interview";
+import { platzhalterErsetzen, erklaerungTeilen } from "@/lib/interview";
 
 // Aufklappbare Marginalie „Warum fragen wir das?" — linker Balken in der
 // Akzentfarbe, eingerückter Text, etwas kleiner und gedämpfter.
 // Zustand wird vom Eltern gehalten (pro Frage, solange die Sitzung läuft).
 export default function ErklaerungBlock({ frage, offen, onToggle, textKontext }) {
   const containerRef = useRef(null);
-  if (!frage.erklaerung || !frage.erklaerung.trim()) return null;
+  // Der Kurzsatz („Kurz: …") steht über der Frage — hier klappt nur der ausführliche Teil auf
+  const lang = erklaerungTeilen(frage.erklaerung).lang.trim();
+  if (!lang) return null;
 
-  const erklaerung = textKontext ? platzhalterErsetzen(frage.erklaerung, textKontext) : frage.erklaerung;
+  const erklaerung = textKontext ? platzhalterErsetzen(lang, textKontext) : lang;
   const absaetze = erklaerung.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
   function klicken() {

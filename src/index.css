@@ -395,24 +395,58 @@
     text-align: left;
   }
 
+  /* Fragekopf (13.12.2026): Kurzsatz in Grau, darunter die Frage groß, darunter der
+     Antworthinweis mit Piktogramm. Am Computer 30 px, am Handy 24 px. */
   .interview-fragetext {
-    font-size: 24px;
+    font-size: 30px;
     font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.28;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
     text-wrap: balance;
-  }
-  @media (max-width: 420px) {
-    .interview-fragetext { font-size: 21px; }
   }
   /* Lange Fragen (über ~95 Zeichen) etwas kleiner — weniger Zeilen, ruhigeres Schriftbild */
   .interview-fragetext-lang {
-    font-size: 21px;
-    line-height: 1.34;
-    letter-spacing: -0.01em;
+    font-size: 27px;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
   }
-  @media (max-width: 420px) {
-    .interview-fragetext-lang { font-size: 19px; }
+  @media (max-width: 640px) {
+    .interview-fragetext { font-size: 24px; letter-spacing: -0.015em; line-height: 1.28; }
+    .interview-fragetext-lang { font-size: 22px; line-height: 1.32; letter-spacing: -0.01em; }
+  }
+  /* Sehr schmale Handys: eine Stufe kleiner, damit die Antworten nicht aus dem Bild rutschen */
+  @media (max-width: 360px) {
+    .interview-fragetext { font-size: 22px; }
+    .interview-fragetext-lang { font-size: 20.5px; }
+  }
+
+  /* Kurzsatz über der Frage: warum wir fragen, in einem Satz */
+  .interview-kurzgrund {
+    margin: 0 0 8px;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--farbe-text-daempft);
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+  /* Zeile unter der Frage: Piktogramm + wie geantwortet wird */
+  .interview-antworthinweis {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 14px 0 0;
+    font-size: 15.5px;
+    line-height: 1.4;
+    color: var(--farbe-text-daempft);
+    overflow-wrap: break-word;
+  }
+  .interview-antworthinweis > svg {
+    flex: none;
+    margin-top: 1px;
+  }
+  @media (max-width: 640px) {
+    .interview-kurzgrund { font-size: 15.5px; }
+    .interview-antworthinweis { font-size: 15px; }
   }
 
   .interview-welcome-heading {
