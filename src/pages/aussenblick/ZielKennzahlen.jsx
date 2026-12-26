@@ -8,10 +8,11 @@ import StatusEtikett from "@/components/shared/StatusEtikett";
 import { Box, BoxKopf, BoxInhalt } from "@/components/shared/Box";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Ausgangsbasis, Ring, rechteText } from "@/components/cockpit/BausteinTeile";
+import MitbewerberDruck from "@/components/aussenblick/MitbewerberDruck";
 import { TON_TEXT, TON_STREIFEN } from "@/lib/designTon";
 import { zielAusZwischenspeicher } from "@/lib/aussenblick";
 import { datumKurz, alsDatum } from "@/lib/verwaltung";
-import { MISST, interneErklaerung, kundenfassung, ladeKennzahlen, tonFuer, zahlText } from "@/lib/zielKennzahlen";
+import { MISST, interneErklaerung, kundenfassung, ladeKennzahlen, mitbewerberDruck, tonFuer, zahlText } from "@/lib/zielKennzahlen";
 
 // Unterseite der Zielkarte: /akquise/:id/kennzahlen
 //   „Für dich“          Zählung, Divergenz und was wir tun, je Kennzahl. Nur intern.
@@ -85,6 +86,7 @@ export default function ZielKennzahlen() {
 
   const intern = useMemo(() => interneErklaerung(m?.methode?.hinweise), [m]);
   const kunde = useMemo(() => kundenfassung(m), [m]);
+  const druck = useMemo(() => mitbewerberDruck(m?.methode?.hinweise), [m]);
 
   if (stand === "laedt") return <div className="v-seite"><div className="v-lade">Lade …</div></div>;
   if (stand === "fehler" || !ziel) return <div className="v-seite"><div className="v-leer">Die Kennzahlen konnten nicht geladen werden.</div></div>;
@@ -139,6 +141,8 @@ export default function ZielKennzahlen() {
               <p className="text-body text-foreground">{m.notizIntern}</p>
             </div>
           )}
+
+          {druck && <MitbewerberDruck d={druck} />}
 
           {werte.map((w) => <KennzahlKarte key={w.schluessel || w.name} w={w} e={intern.je[w.schluessel]} zielmarke={m.zielmarke} max={max} />)}
 
