@@ -378,6 +378,8 @@ export async function zielLoeschen(ziel) {
   for (const name of ["Widerspruch", "Portalfrage", "Portalantwort", "Einladung", "Ereignis", "Rechnerlauf"]) {
     await base44.entities[name].deleteMany({ zielId: ziel.id });
   }
+  // Kennzahlen des Ziels (Messung mit "ziel:<ID>", siehe lib/zielKennzahlen.js)
+  await base44.entities.Messung.deleteMany({ projektId: `ziel:${ziel.id}` });
   await base44.entities.Ziel.delete(ziel.id);
   speicher.delete(`ziel:${ziel.id}`);
   speicher.delete("ziele");
