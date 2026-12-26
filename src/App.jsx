@@ -27,6 +27,7 @@ const QuestionLibrary = lazy(() => import('@/pages/QuestionLibrary'));
 // öffentliche Portal für das Unternehmen (/aussenblick = Code-Eingang, /a/:code = die Seite)
 const Zielliste = lazy(() => import('@/pages/aussenblick/Zielliste'));
 const Zielkarte = lazy(() => import('@/pages/aussenblick/Zielkarte'));
+const ZielKennzahlen = lazy(() => import('@/pages/aussenblick/ZielKennzahlen'));
 const PortalEingang = lazy(() => import('@/pages/aussenblick/PortalEingang'));
 const Portal = lazy(() => import('@/pages/aussenblick/Portal'));
 const Interview = lazy(() => import('@/pages/Interview'));
@@ -170,6 +171,7 @@ const AuthenticatedApp = () => {
           <Route path="/bibliothek" element={<QuestionLibrary />} />
           <Route path="/akquise" element={<Zielliste />} />
           <Route path="/akquise/:id" element={<Zielkarte />} />
+          <Route path="/akquise/:id/kennzahlen" element={<ZielKennzahlen />} />
         </Route>
       </Route>
       {/* Unbekannte Adressen: eigene Seite mit noindex statt Kopie der Startseite */}

@@ -20,6 +20,7 @@ import { kachel } from "@/components/verwaltung/Kachel";
 import MarkdownLeicht from "@/components/aussenblick/MarkdownLeicht";
 import AufEinenBlick, { Urteil } from "@/components/aussenblick/AufEinenBlick";
 import Kennzahlen from "@/components/aussenblick/Kennzahlen";
+import KennzahlenZeile from "@/components/aussenblick/KennzahlenZeile";
 import { TraegtBricht, Belege, Vorschlag, Einschaetzung, Anzeigenpaar } from "@/components/aussenblick/Bericht";
 import Diktat from "@/components/aussenblick/Diktat";
 import MailVorschau from "@/components/aussenblick/MailVorschau";
@@ -326,6 +327,9 @@ export default function Zielkarte() {
           ]} />
         );
       })()}
+
+      {/* Weg zur Unterseite mit den acht Kennzahlen, nur wenn es welche gibt */}
+      <KennzahlenZeile zielId={ziel.id} />
 
       {/* 3. Das Positive und das Negative nebeneinander */}
       <TraegtBricht ziel={ziel} />
