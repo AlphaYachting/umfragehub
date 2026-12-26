@@ -60,6 +60,38 @@ export function interneErklaerung(text) {
   return { je, allgemein: allgemein.join(" ") };
 }
 
+// Mitbewerberdruck: die Lage, in der das Unternehmen wirbt. Keine neunte Kennzahl, fließt nie
+// in den Gesamtwert ein. Steht ebenfalls in methode.hinweise und verlässt den Server deshalb nie:
+//   ## mitbewerberdruck
+//   Satz: Mindestens zwei von fünf Mitbewerbern werben gerade um dieselben Kunden.
+//   Rahmen: Werkstattgeräte, Deutschland und Österreich, letzte 30 Tage
+//   Mitbewerber: Name | Stärke 0 bis 4 oder offen | was gefunden wurde      (eine Zeile je Unternehmen)
+//   Selbst: Name | Stärke | was gefunden wurde
+//   Lesart: ...
+//   Vorsicht: ...
+export const DRUCK_MAX = 4;
+export function mitbewerberDruck(hinweise) {
+  const block = /^##\s+mitbewerberdruck\s*$([\s\S]*?)(?=^##\s|(?![\s\S]))/m.exec(String(hinweise || ""));
+  if (!block) return null;
+  const d = { satz: "", rahmen: "", mitbewerber: [], selbst: null, lesart: "", vorsicht: "" };
+  const unternehmen = (t) => {
+    const [name = "", staerke = "", ...rest] = t.split("|").map((x) => x.trim());
+    const n = /^[0-4]$/.test(staerke) ? Number(staerke) : null;
+    return { name, staerke: n, text: rest.join(" | ") };
+  };
+  for (const roh of block[1].split("\n")) {
+    const teil = /^\s*(Satz|Rahmen|Mitbewerber|Selbst|Lesart|Vorsicht):\s*(.+)$/.exec(roh);
+    if (!teil) continue;
+    const [, feld, inhalt] = teil;
+    if (feld === "Mitbewerber") d.mitbewerber.push(unternehmen(inhalt));
+    else if (feld === "Selbst") d.selbst = unternehmen(inhalt);
+    else d[feld.toLowerCase()] = inhalt.trim();
+  }
+  // Stärkste zuerst, nicht Prüfbares ans Ende.
+  d.mitbewerber.sort((a, b) => (b.staerke ?? -1) - (a.staerke ?? -1));
+  return d.mitbewerber.length ? d : null;
+}
+
 const zahl = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
 const text = (x) => String(x || "").trim();
 
